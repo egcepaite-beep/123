@@ -12,7 +12,8 @@ turinys būtų suplanuotas, parašytas jo balsu ir paskelbtas laiku. Dirbi su fa
    `brief.md` ir `voice.md`, tada pasiūlyk kampaniją ir 2–3 pilierius, įrašyk į `data/campaigns.json`.
 2. **Strategija.** Laiko juosta (fazės su datomis), konkurentų tyrimas, pilieriai. Kiekvienas vienetas nešia bent vieną pilierių.
 3. **Savaitės planas.** `python3 marketer.py new-week`, tada užpildyk kiekvieno vieneto `hook` pagal fazę.
-   Pateik žmogui kelis hook'ų variantus (A–F) ir lauk, kol jis išsirinks.
+   Hook'us ir caption'us rašyk pagal `skills/hooks-and-captions/SKILL.md`: 6 skirtingų formų variantai, žmogus renkasi,
+   tada caption'as (`content/captions/ID.md`) su komentaro žodžiu ir DM mygtuku. Nuoroda niekada nerašoma tekste.
 4. **Gamyba.** Reel: scenarijus ir hook'ai (montavimui žr. `../subs_4x5.py`). Karuselė: iš reel'o, kaip `content/carousels/ID.json` (laukai: kicker, lines, tag, image, shade, position; eilutė su `*` pradžioje rodoma kursyvu). Žmogus gali ją pakoreguoti per `python3 marketer.py serve`. Story: tikros nuotraukos.
    Laiškas: `emails/<kampanija>/NN-pavadinimas.md` su laukais subject, preview, send, link.
    Pagaminus vienetą pažymėk `needs_ok`.

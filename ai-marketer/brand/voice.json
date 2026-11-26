@@ -1,6 +1,29 @@
 {
-  "banned_chars": ["—", "–"],
-  "banned_phrases": ["revoliucinis", "pakeis tavo gyvenimą", "tik šiandien"],
+  "banned_chars": [
+    "—",
+    "–"
+  ],
+  "banned_phrases": [
+    "revoliucinis",
+    "pakeis tavo gyvenimą",
+    "tik šiandien"
+  ],
   "max_sentence_words": 28,
-  "email": {"subject_max": 60, "preview_max": 90, "words_min": 80, "words_max": 220}
+  "email": {
+    "subject_max": 60,
+    "preview_max": 90,
+    "words_min": 80,
+    "words_max": 220
+  },
+  "hook": {
+    "words_min": 3,
+    "words_max": 10,
+    "max_fragment_run": 3,
+    "fragment_words": 3
+  },
+  "caption": {
+    "max_chars": 500,
+    "max_hashtags": 5,
+    "max_emoji": 2
+  }
 }

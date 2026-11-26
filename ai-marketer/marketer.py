@@ -130,6 +130,56 @@ def check_email(path, v):
     return issues
 
 
+EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF☀-➿]")
+URL_RE = re.compile(r"https?://|www\.", re.I)
+
+
+def check_hook(label, hook, v):
+    """Hook'o taisyklės (brand/voice.json, skills/hooks-and-captions): ilgis ir nuotrupų eilutė."""
+    h = v["hook"]
+    issues = []
+    n = len(hook.split())
+    if not h["words_min"] <= n <= h["words_max"]:
+        issues.append(f"{label}: hook'e {n} žodžių, turi būti {h['words_min']}–{h['words_max']}")
+    run = 0
+    for s in re.split(r"(?<=[.!?])\s+", hook.strip()):
+        run = run + 1 if s and len(s.split()) <= h["fragment_words"] else 0
+        if run >= h["max_fragment_run"]:
+            issues.append(f"{label}: hook'as sudarytas iš trumpų nuotrupų, rašyk pilnus sakinius")
+            break
+    return issues
+
+
+def check_caption(it, v):
+    """content/captions/ID.md: caption, po `---dm---` automatinė žinutė su mygtuku."""
+    f = ROOT / "content" / "captions" / f"{it['id']}.md"
+    label = f"{it['id']} caption"
+    if not f.exists():
+        return [f"{label}: nėra failo content/captions/{it['id']}.md"] if it["type"] in ("reel", "carousel") else []
+    text = f.read_text(encoding="utf-8")
+    cap, _, dm = text.partition("---dm---")
+    cap, c = cap.strip(), v["caption"]
+    issues = check_text(label, cap, v)
+    if len(cap) > c["max_chars"]:
+        issues.append(f"{label}: {len(cap)} ženklų, daugiausia {c['max_chars']}")
+    if URL_RE.search(cap):
+        issues.append(f"{label}: nuoroda caption'e, ji turi būti tik ant DM mygtuko")
+    if len(re.findall(r"#\w+", cap)) > c["max_hashtags"]:
+        issues.append(f"{label}: per daug hashtag'ų")
+    if len(EMOJI_RE.findall(cap)) > c["max_emoji"] or EMOJI_RE.search(cap.split("\n")[0]):
+        issues.append(f"{label}: emoji daugiau nei {c['max_emoji']} arba hook'o eilutėje")
+    word = it.get("comment_word", "")
+    if word and len(re.findall(rf"\b{re.escape(word)}\b", cap)) != 1:
+        issues.append(f"{label}: komentaro žodis „{word}“ DIDŽIOSIOMIS turi būti lygiai vieną kartą")
+    if dm.strip():
+        body = [l for l in dm.strip().splitlines() if not l.startswith("mygtukas:")]
+        if URL_RE.search("\n".join(body)):
+            issues.append(f"{label}: DM tekste parašyta nuoroda, ji turi būti ant mygtuko")
+        if not any(l.startswith("mygtukas:") for l in dm.splitlines()):
+            issues.append(f"{label}: DM neturi mygtuko (eilutė „mygtukas: Tekstas | nuoroda“)")
+    return issues
+
+
 def all_issues():
     v = voice()
     issues = []
@@ -140,6 +190,10 @@ def all_issues():
             if it["status"] in ("needs_ok", "scheduled") and not it.get("hook"):
                 issues.append(f"{it['id']}: nėra hook'o, bet būsena „{it['status']}“")
             issues += check_text(it["id"], it.get("hook", ""), v)
+            if it.get("hook") and it["type"] != "email":
+                issues += check_hook(it["id"], it["hook"], v)
+            if it["status"] in ("needs_ok", "scheduled"):
+                issues += check_caption(it, v)
             if it.get("file") and not (ROOT / it["file"]).exists():
                 issues.append(f"{it['id']}: nerastas failas {it['file']}")
     return issues

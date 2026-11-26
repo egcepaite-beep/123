@@ -32,6 +32,8 @@ Veikia tik su Python 3 (be papildomų bibliotekų). Dirbk su Claude šiame aplan
 | `emails/` | laiškai kaip `.md` su antraštės laukais |
 | `content/carousels/` | karuselės kaip JSON (redaguojamos Carousel Studio arba per Claude) |
 | `content/media/` | jūsų nuotraukos karuselėms |
+| `content/captions/` | caption'ai ir automatinės žinutės (DM) su mygtuku |
+| `skills/hooks-and-captions/` | hook'ų ir caption'ų taisyklės (Claude skill) |
 | `metrics/`, `reviews/` | rezultatai ir peržiūros |
 | `dashboard/index.html` | sugeneruotas valdymo skydelis |
 
