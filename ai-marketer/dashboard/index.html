@@ -1,0 +1,36 @@
+<!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From 0 to Brand</title><style>
+:root{--bg:#f6f2ea;--card:#fffdf8;--ink:#1c1a17;--mut:#6b655c;--line:#e3dccd;--ok:#2e8b57;--warn:#d9a21b;--bad:#c0392b;--acc:#2f5bff}
+@media(prefers-color-scheme:dark){:root{--bg:#161512;--card:#1f1d19;--ink:#f1ece2;--mut:#a49d90;--line:#34312b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px}
+h1{font:600 28px/1.2 Georgia,serif;margin:0 0 4px}h1 em{font-style:italic}.sub{color:var(--mut);margin:0 0 18px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit}
+nav button.on{background:var(--ink);color:var(--bg)}
+section{display:none}section.on{display:block}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:120px}
+.step b{display:block;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(130px,1fr));gap:8px;overflow-x:auto}
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:120px}
+.day h4{margin:0 0 6px;font-size:13px;color:var(--mut)}
+.item{border-left:4px solid var(--c);background:var(--bg);border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:13px}
+.item small{color:var(--mut);display:block}
+.chip{display:block;width:max-content;font-size:11px;padding:1px 8px;border-radius:999px;color:#fff;margin-top:3px}
+.s-idea{background:#8a8478}.s-making{background:var(--warn)}.s-needs_ok{background:var(--bad)}.s-scheduled{background:var(--acc)}.s-posted{background:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:14px}
+.issue{color:var(--bad)}.good{color:var(--ok)}ul{padding-left:18px}
+.big{font:600 34px/1 Georgia,serif}
+@media(max-width:700px){.grid{grid-template-columns:repeat(7,150px)}}
+</style></head><body><div class="wrap">
+<h1>From 0 to <em>Brand</em></h1><p class="sub">Savaitė 2026-W48. Pakeitimus rašyk Claude pokalbyje, skydelis tik rodo.</p>
+<nav><button data-t="t1">Ši savaitė</button><button data-t="t2">Kampanijos</button><button data-t="t3">Laiškai</button><button data-t="t4">Taisyklės ir patikra</button></nav>
+<section id="t1"><div class="steps"><div class="step"><b>1</b>Idėja</div><div class="step"><b>1</b>Gaminama</div><div class="step"><b>1</b>Laukia tavo „taip“</div><div class="step"><b>1</b>Suplanuota</div><div class="step"><b>3</b>Paskelbta</div></div><div class="grid"><div class="day"><h4>Pir 11-23</h4><div class="item" style="--c:#2f5bff"><b>Reel</b> 18:00<br>Kaip aš kuriu visą savaitės turinį per vieną popietę<small>žodis: SAVAITE</small><span class="chip s-posted">Paskelbta</span></div></div><div class="day"><h4>Antr 11-24</h4><div class="item" style="--c:#2f5bff"><b>Story</b> 12:00<br>Šiandien rodau, kas vyksta ekrane<span class="chip s-posted">Paskelbta</span></div></div><div class="day"><h4>Treč 11-25</h4><div class="item" style="--c:#2f5bff"><b>Karuselė</b> 18:00<br>5 žingsniai nuo idėjos iki paskelbto įrašo<small>žodis: ZINGSNIAI</small><span class="chip s-posted">Paskelbta</span></div></div><div class="day"><h4>Ketv 11-26</h4><div class="item" style="--c:#2f5bff"><b>Laiškas</b> 09:00<br>Kaip viskas prasidėjo<span class="chip s-scheduled">Suplanuota</span></div></div><div class="day"><h4>Penk 11-27</h4><div class="item" style="--c:#2f5bff"><b>Reel</b> 18:00<br>Ilga pamoka, kurią pakeičiau trimis sakiniais<small>žodis: PAMOKA</small><span class="chip s-needs_ok">Laukia tavo „taip“</span></div></div><div class="day"><h4>Šešt 11-28</h4><div class="item" style="--c:#2f5bff"><b>Story</b> 11:00<br>Klausimas, kurį gaunu dažniausiai<span class="chip s-making">Gaminama</span></div></div><div class="day"><h4>Sekm 11-29</h4><div class="item" style="--c:#2f5bff"><b>Laiškas</b> 10:00<br>Ką sužinosi pirmoje sesijoje<span class="chip s-idea">Idėja</span></div></div></div><div class="card"><b>Laukia tavo „taip“:</b><ul><li>w48-05: Ilga pamoka, kurią pakeičiau trimis sakiniais <code>python3 marketer.py status w48-05 scheduled</code></li></ul></div></section><section id="t2"><div class="card"><div class="big">0</div><div class="sub">registracijos</div><h3>Pirma gyva sesija</h3><p>Registracijos į gyvą sesiją</p><ul><li class=good>Intriga: 2026-11-23 – 2026-11-29</li><li>Švietimas: 2026-11-30 – 2026-12-06</li><li>Registracija: 2026-12-07 – 2026-12-13</li><li>Gyva sesija: 2026-12-14 – 2026-12-14</li><li>Tolesni žingsniai: 2026-12-15 – 2026-12-20</li></ul><table><tr><th>Ramstis</th><th>Vienetai</th><th></th></tr><tr><td>Užkulisiai</td><td>2 iš 3</td><td style="width:40%"><div class="bar"><i style="width:67%"></i></div></td></tr><tr><td>Nauda</td><td>3 iš 3</td><td style="width:40%"><div class="bar"><i style="width:100%"></i></div></td></tr><tr><td>Istorijos</td><td>2 iš 2</td><td style="width:40%"><div class="bar"><i style="width:100%"></i></div></td></tr></table></div></section>
+<section id="t3"><div class="card"><table><tr><th>Siuntimas</th><th>Tema</th><th>Ilgis</th><th>Failas</th></tr><tr><td>2026-11-26 09:00</td><td>Kaip viskas prasidėjo</td><td>89 žodž.</td><td>01-pradzia.md</td></tr><tr><td>2026-11-29 10:00</td><td>Ką sužinosi pirmoje sesijoje</td><td>81 žodž.</td><td>02-nauda.md</td></tr></table></div></section><section id="t4"><div class="card"><h3>Patikra</h3><p class="good">Visos patikros praeina.</p></div><div class="card"><h3>Išmoktos taisyklės</h3><ul><li>Hook&#x27;as ne ilgesnis nei dvi eilutės.</li></ul></div><div class="card"><h3>Pamokos iš rezultatų</h3><ul><li>Dar nėra.</li></ul></div></section>
+</div><script>document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));
+b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')});
+document.querySelector('nav button').click();</script></body></html>

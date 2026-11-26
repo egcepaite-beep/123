@@ -1,0 +1,6 @@
+{
+  "banned_chars": ["—", "–"],
+  "banned_phrases": ["revoliucinis", "pakeis tavo gyvenimą", "tik šiandien"],
+  "max_sentence_words": 28,
+  "email": {"subject_max": 60, "preview_max": 90, "words_min": 80, "words_max": 220}
+}

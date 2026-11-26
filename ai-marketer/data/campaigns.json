@@ -1,0 +1,24 @@
+{
+  "campaigns": [
+    {
+      "id": "asmeninis-zenklas",
+      "name": "Pirma gyva sesija",
+      "goal": "Registracijos į gyvą sesiją",
+      "metric_name": "registracijos",
+      "metric_value": 0,
+      "color": "#2f5bff",
+      "phases": [
+        {"name": "Intriga", "start": "2026-11-23", "end": "2026-11-29"},
+        {"name": "Švietimas", "start": "2026-11-30", "end": "2026-12-06"},
+        {"name": "Registracija", "start": "2026-12-07", "end": "2026-12-13"},
+        {"name": "Gyva sesija", "start": "2026-12-14", "end": "2026-12-14"},
+        {"name": "Tolesni žingsniai", "start": "2026-12-15", "end": "2026-12-20"}
+      ],
+      "pillars": [
+        {"id": "uzkulisiai", "name": "Užkulisiai", "target": 3},
+        {"id": "nauda", "name": "Nauda", "target": 3},
+        {"id": "istorijos", "name": "Istorijos", "target": 2}
+      ]
+    }
+  ]
+}

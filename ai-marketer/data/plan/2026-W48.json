@@ -1,0 +1,84 @@
+{
+  "week": "2026-W48",
+  "items": [
+    {
+      "id": "w48-01",
+      "day": "2026-11-23",
+      "time": "18:00",
+      "type": "reel",
+      "campaign": "asmeninis-zenklas",
+      "pillar": "uzkulisiai",
+      "hook": "Kaip aš kuriu visą savaitės turinį per vieną popietę",
+      "comment_word": "SAVAITE",
+      "status": "posted"
+    },
+    {
+      "id": "w48-02",
+      "day": "2026-11-24",
+      "time": "12:00",
+      "type": "story",
+      "campaign": "asmeninis-zenklas",
+      "pillar": "uzkulisiai",
+      "hook": "Šiandien rodau, kas vyksta ekrane",
+      "comment_word": "",
+      "status": "posted"
+    },
+    {
+      "id": "w48-03",
+      "day": "2026-11-25",
+      "time": "18:00",
+      "type": "carousel",
+      "campaign": "asmeninis-zenklas",
+      "pillar": "nauda",
+      "hook": "5 žingsniai nuo idėjos iki paskelbto įrašo",
+      "comment_word": "ZINGSNIAI",
+      "status": "posted"
+    },
+    {
+      "id": "w48-04",
+      "day": "2026-11-26",
+      "time": "09:00",
+      "type": "email",
+      "campaign": "asmeninis-zenklas",
+      "pillar": "istorijos",
+      "hook": "Kaip viskas prasidėjo",
+      "comment_word": "",
+      "status": "scheduled",
+      "file": "emails/asmeninis-zenklas/01-pradzia.md"
+    },
+    {
+      "id": "w48-05",
+      "day": "2026-11-27",
+      "time": "18:00",
+      "type": "reel",
+      "campaign": "asmeninis-zenklas",
+      "pillar": "nauda",
+      "hook": "Ilga pamoka, kurią pakeičiau trimis sakiniais",
+      "comment_word": "PAMOKA",
+      "status": "needs_ok"
+    },
+    {
+      "id": "w48-06",
+      "day": "2026-11-28",
+      "time": "11:00",
+      "type": "story",
+      "campaign": "asmeninis-zenklas",
+      "pillar": "istorijos",
+      "hook": "Klausimas, kurį gaunu dažniausiai",
+      "comment_word": "",
+      "status": "making"
+    },
+    {
+      "id": "w48-07",
+      "day": "2026-11-29",
+      "time": "10:00",
+      "type": "email",
+      "campaign": "asmeninis-zenklas",
+      "pillar": "nauda",
+      "hook": "Ką sužinosi pirmoje sesijoje",
+      "comment_word": "",
+      "status": "idea",
+      "file": "emails/asmeninis-zenklas/02-nauda.md"
+    }
+  ]
+}
