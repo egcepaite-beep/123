@@ -1,0 +1,64 @@
+{
+  "title": "Five steps from one idea to a finished post",
+  "theme": {
+    "bg": "#1d1a17",
+    "fg": "#ffffff"
+  },
+  "slides": [
+    {
+      "kicker": "everything you need",
+      "lines": [
+        "From one idea",
+        "*to a finished post"
+      ],
+      "tag": "5 steps",
+      "position": "bottom",
+      "shade": 60,
+      "shadeheight": 50
+    },
+    {
+      "kicker": "step 1",
+      "lines": [
+        "Start with",
+        "*one person"
+      ],
+      "tag": "who are you writing for?",
+      "position": "center",
+      "shade": 0,
+      "shadeheight": 50
+    },
+    {
+      "kicker": "step 2",
+      "lines": [
+        "Write one",
+        "*clear idea"
+      ],
+      "tag": "not five",
+      "position": "center",
+      "shade": 0,
+      "shadeheight": 50
+    },
+    {
+      "kicker": "step 3",
+      "lines": [
+        "Let the system",
+        "*prepare the formats"
+      ],
+      "tag": "reel, carousel, email",
+      "position": "center",
+      "shade": 0,
+      "shadeheight": 50
+    },
+    {
+      "kicker": "the end",
+      "lines": [
+        "Want the system?",
+        "*Comment SYSTEM"
+      ],
+      "tag": "I will send you the link",
+      "position": "bottom",
+      "shade": 60,
+      "shadeheight": 50
+    }
+  ]
+}

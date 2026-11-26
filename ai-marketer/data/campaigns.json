@@ -1,23 +1,55 @@
 {
   "campaigns": [
     {
-      "id": "asmeninis-zenklas",
-      "name": "Pirma gyva sesija",
-      "goal": "Registracijos į gyvą sesiją",
-      "metric_name": "registracijos",
+      "id": "personal-brand",
+      "name": "First live session",
+      "goal": "Sign-ups for the live session",
+      "metric_name": "sign-ups",
       "metric_value": 0,
       "color": "#2f5bff",
       "phases": [
-        {"name": "Intriga", "start": "2026-11-23", "end": "2026-11-29"},
-        {"name": "Švietimas", "start": "2026-11-30", "end": "2026-12-06"},
-        {"name": "Registracija", "start": "2026-12-07", "end": "2026-12-13"},
-        {"name": "Gyva sesija", "start": "2026-12-14", "end": "2026-12-14"},
-        {"name": "Tolesni žingsniai", "start": "2026-12-15", "end": "2026-12-20"}
+        {
+          "name": "Tease",
+          "start": "2026-11-23",
+          "end": "2026-11-29"
+        },
+        {
+          "name": "Educate",
+          "start": "2026-11-30",
+          "end": "2026-12-06"
+        },
+        {
+          "name": "Sign-up",
+          "start": "2026-12-07",
+          "end": "2026-12-13"
+        },
+        {
+          "name": "Live",
+          "start": "2026-12-14",
+          "end": "2026-12-14"
+        },
+        {
+          "name": "Follow-up",
+          "start": "2026-12-15",
+          "end": "2026-12-20"
+        }
       ],
       "pillars": [
-        {"id": "uzkulisiai", "name": "Užkulisiai", "target": 3},
-        {"id": "nauda", "name": "Nauda", "target": 3},
-        {"id": "istorijos", "name": "Istorijos", "target": 2}
+        {
+          "id": "behind-the-scenes",
+          "name": "Behind the scenes",
+          "target": 3
+        },
+        {
+          "id": "value",
+          "name": "Value",
+          "target": 3
+        },
+        {
+          "id": "stories",
+          "name": "Stories",
+          "target": 2
+        }
       ]
     }
   ]

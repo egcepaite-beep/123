@@ -6,7 +6,7 @@
 - **Ką siūlau:** pirmas produktas arba paslauga (pakeiskite)
 - **Kam:** žmonėms, kurie nori pasiekti auditoriją be didelės komandos
 - **Pagrindinė pažadas:** vienas aiškus rezultatas per trumpą laiką
-- **Kalba:** lietuvių
+- **Turinio kalba:** English (sistemos sąsaja lietuvių)
 - **Platformos:** Instagram, TikTok, LinkedIn, el. paštas
 - **Veiksmas (CTA):** komentuokite žodį, ir gausite nuorodą
-- **Kampanijos tikslas dabar:** registracijos į pirmą gyvą sesiją
+- **Kampanijos tikslas dabar:** sign-ups for the first live session

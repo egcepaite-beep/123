@@ -6,10 +6,10 @@
       "day": "2026-11-23",
       "time": "18:00",
       "type": "reel",
-      "campaign": "asmeninis-zenklas",
-      "pillar": "uzkulisiai",
-      "hook": "Kaip aš kuriu visą savaitės turinį per vieną popietę",
-      "comment_word": "SAVAITE",
+      "campaign": "personal-brand",
+      "pillar": "behind-the-scenes",
+      "hook": "How I plan a week of content in one afternoon",
+      "comment_word": "WEEK",
       "status": "posted"
     },
     {
@@ -17,9 +17,9 @@
       "day": "2026-11-24",
       "time": "12:00",
       "type": "story",
-      "campaign": "asmeninis-zenklas",
-      "pillar": "uzkulisiai",
-      "hook": "Šiandien rodau, kas vyksta ekrane",
+      "campaign": "personal-brand",
+      "pillar": "behind-the-scenes",
+      "hook": "Today I am showing you what happens on my screen",
       "comment_word": "",
       "status": "posted"
     },
@@ -28,10 +28,10 @@
       "day": "2026-11-25",
       "time": "18:00",
       "type": "carousel",
-      "campaign": "asmeninis-zenklas",
-      "pillar": "nauda",
-      "hook": "5 žingsniai nuo idėjos iki paskelbto įrašo",
-      "comment_word": "ZINGSNIAI",
+      "campaign": "personal-brand",
+      "pillar": "value",
+      "hook": "Five steps from one idea to a finished post",
+      "comment_word": "STEPS",
       "status": "posted"
     },
     {
@@ -39,22 +39,22 @@
       "day": "2026-11-26",
       "time": "09:00",
       "type": "email",
-      "campaign": "asmeninis-zenklas",
-      "pillar": "istorijos",
-      "hook": "Kaip viskas prasidėjo",
+      "campaign": "personal-brand",
+      "pillar": "stories",
+      "hook": "How it all started",
       "comment_word": "",
       "status": "scheduled",
-      "file": "emails/asmeninis-zenklas/01-pradzia.md"
+      "file": "emails/personal-brand/01-start.md"
     },
     {
       "id": "w48-05",
       "day": "2026-11-27",
       "time": "18:00",
       "type": "reel",
-      "campaign": "asmeninis-zenklas",
-      "pillar": "nauda",
-      "hook": "Ilga pamoka, kurią pakeičiau trimis sakiniais",
-      "comment_word": "PAMOKA",
+      "campaign": "personal-brand",
+      "pillar": "value",
+      "hook": "I replaced a long lesson with three sentences",
+      "comment_word": "LESSON",
       "status": "needs_ok"
     },
     {
@@ -62,9 +62,9 @@
       "day": "2026-11-28",
       "time": "11:00",
       "type": "story",
-      "campaign": "asmeninis-zenklas",
-      "pillar": "istorijos",
-      "hook": "Klausimas, kurį gaunu dažniausiai",
+      "campaign": "personal-brand",
+      "pillar": "stories",
+      "hook": "The question I get asked the most",
       "comment_word": "",
       "status": "making"
     },
@@ -73,12 +73,12 @@
       "day": "2026-11-29",
       "time": "10:00",
       "type": "email",
-      "campaign": "asmeninis-zenklas",
-      "pillar": "nauda",
-      "hook": "Ką sužinosi pirmoje sesijoje",
+      "campaign": "personal-brand",
+      "pillar": "value",
+      "hook": "What you will learn in the first session",
       "comment_word": "",
       "status": "idea",
-      "file": "emails/asmeninis-zenklas/02-nauda.md"
+      "file": "emails/personal-brand/02-value.md"
     }
   ]
 }

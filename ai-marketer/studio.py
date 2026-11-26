@@ -15,6 +15,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from i18n import get_lang
+
 ROOT = Path(__file__).resolve().parent
 CAR = ROOT / "content" / "carousels"
 MEDIA = ROOT / "content" / "media"
@@ -22,7 +24,24 @@ DASH = ROOT / "dashboard"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,60}$")
 MAX_BODY = 200_000
 
-STUDIO_HTML = r"""<!doctype html><html lang="lt"><head><meta charset="utf-8">
+LABELS = {
+    "lt": {"slides": "skaidrių", "unsaved": "(neišsaugota)", "saved": "išsaugota", "saveerr": "KLAIDA saugant",
+           "add": "+ skaidrė", "del": "Ištrinti", "slide": "Skaidrė", "of": "iš", "kicker": "Viršutinė eilutė (kicker)",
+           "lines": "Pagrindinės eilutės (viena eilutė = viena eilutė; pradėk * kad būtų kursyvas)", "tag": "Žymė",
+           "image": "Paveikslėlis (failas iš content/media/)", "shade": "Šešėlis", "shadeh": "Šešėlio aukštis",
+           "pos": "Teksto vieta", "bg": "Fonas", "fg": "Teksto spalva", "newslide": "Nauja skaidrė",
+           "fit": "Telpa: nieko neišlenda už kadro", "nofit": "Tekstas neišsitenka į skaidrę",
+           "studio": "Karuselių studija", "run": "Paleisk: python3 marketer.py build"},
+    "en": {"slides": "slides", "unsaved": "(unsaved)", "saved": "saved", "saveerr": "ERROR saving",
+           "add": "+ slide", "del": "Delete", "slide": "Slide", "of": "of", "kicker": "Top line (kicker)",
+           "lines": "Main lines (one line per row; start with * for italic)", "tag": "Tag",
+           "image": "Image (file from content/media/)", "shade": "Shade", "shadeh": "Shade height",
+           "pos": "Text position", "bg": "Background", "fg": "Text colour", "newslide": "New slide",
+           "fit": "Fits: nothing runs off the frame", "nofit": "Text does not fit on the slide",
+           "studio": "Carousel Studio", "run": "Run: python3 marketer.py build"},
+}
+
+STUDIO_HTML = r"""<!doctype html><html lang="__LANG__"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Carousel Studio</title>
 <style>
 :root{--bg:#f6f2ea;--card:#fffdf8;--ink:#1c1a17;--mut:#6b655c;--line:#e3dccd;--acc:#2f5bff;--ok:#2e8b57;--bad:#c0392b}
@@ -63,13 +82,13 @@ body.export .exp .slide{transform:none}body.export .exp{width:1080px;height:1350
 @media(max-width:900px){main{grid-template-columns:1fr}#list{flex-direction:row;overflow-x:auto}}
 </style></head><body>
 <header><b>Carousel Studio</b><span id="title"></span><span id="state"></span>
-<button id="save" class="pri">Save</button><button id="add">+ skaidrė</button><button id="del">Ištrinti</button>
+<button id="save" class="pri">Save</button><button id="add">__ADD__</button><button id="del">__DEL__</button>
 <button id="up">↑</button><button id="down">↓</button></header>
 <main><div id="list"></div>
 <div id="stage"><div id="frame"></div><div id="fit"></div></div>
 <aside id="form"></aside></main><div class="exp" id="exp"></div>
 <script>
-const ID=location.pathname.split('/').pop();const EXPORT=location.search.includes('export=1');
+const L=__L__;const ID=location.pathname.split('/').pop();const EXPORT=location.search.includes('export=1');
 if(EXPORT)document.body.classList.add('export');
 let D=null,cur=0,dirty=false;
 const $=s=>document.querySelector(s);
@@ -84,40 +103,47 @@ function slideHTML(s,t){
 function fits(el){const t=el.querySelector('.txt').getBoundingClientRect(),r=el.getBoundingClientRect();
   return t.top>=r.top-1&&t.bottom<=r.bottom+1&&t.left>=r.left-1&&t.right<=r.right+1}
 function render(){
-  const t=D.theme;$('#title').textContent=D.title+' · '+D.slides.length+' skaidrių';
+  const t=D.theme;$('#title').textContent=D.title+' · '+D.slides.length+' '+L.slides;
   $('#list').innerHTML=D.slides.map((s,i)=>`<div class="thumb ${i==cur?'on':''}" data-i="${i}"><i>${i+1}</i>${slideHTML(s,t)}</div>`).join('');
   document.querySelectorAll('.thumb').forEach(e=>e.onclick=()=>{cur=+e.dataset.i;render()});
   $('#frame').innerHTML=slideHTML(D.slides[cur],t);
   $('#exp').innerHTML=D.slides.map(s=>slideHTML(s,t)).join('');
   const bad=[];document.querySelectorAll('#frame .slide').forEach(e=>{const sc=e.style.transform;e.style.transform='none';
     if(!fits(e))bad.push(1);e.style.transform=sc});
-  $('#fit').innerHTML=bad.length?'<span class="bad">Tekstas neišsitenka į skaidrę</span>':'<span class="ok">Telpa: nieko neišlenda už kadro</span>';
-  form();$('#state').textContent=dirty?'(neišsaugota)':''}
+  $('#fit').innerHTML=bad.length?'<span class="bad">'+L.nofit+'</span>':'<span class="ok">'+L.fit+'</span>';
+  form();$('#state').textContent=dirty?L.unsaved:''}
 function field(k,label,type='text'){const s=D.slides[cur];const v=k=='lines'?(s.lines||[]).join('\n'):(s[k]??'');
   if(type=='area')return `<label>${label}<textarea data-k="${k}">${esc(v)}</textarea></label>`;
   if(type=='range')return `<label>${label}: ${v||0}<input type="range" min="0" max="100" data-k="${k}" value="${v||0}"></label>`;
   return `<label>${label}<input data-k="${k}" value="${esc(v)}"></label>`}
 function form(){const s=D.slides[cur];
-  $('#form').innerHTML=`<b>Skaidrė ${cur+1} iš ${D.slides.length}</b>`+field('kicker','Viršutinė eilutė (kicker)')
-  +field('lines','Pagrindinės eilutės (viena eilutė = viena eilutė; pradėk * kad būtų kursyvas)','area')
-  +field('tag','Žymė')+field('image','Paveikslėlis (failas iš content/media/)')
-  +field('shade','Šešėlis','range')+field('shadeheight','Šešėlio aukštis','range')
-  +`<label>Teksto vieta<select data-k="position">${['bottom','center','top'].map(p=>`<option ${s.position==p?'selected':''}>${p}</option>`).join('')}</select></label>`
-  +`<label>Fonas<input data-th="bg" value="${esc(D.theme.bg)}"></label><label>Teksto spalva<input data-th="fg" value="${esc(D.theme.fg)}"></label>`;
+  $('#form').innerHTML=`<b>${L.slide} ${cur+1} ${L.of} ${D.slides.length}</b>`+field('kicker',L.kicker)
+  +field('lines',L.lines,'area')
+  +field('tag',L.tag)+field('image',L.image)
+  +field('shade',L.shade,'range')+field('shadeheight',L.shadeh,'range')
+  +`<label>${L.pos}<select data-k="position">${['bottom','center','top'].map(p=>`<option ${s.position==p?'selected':''}>${p}</option>`).join('')}</select></label>`
+  +`<label>${L.bg}<input data-th="bg" value="${esc(D.theme.bg)}"></label><label>${L.fg}<input data-th="fg" value="${esc(D.theme.fg)}"></label>`;
   document.querySelectorAll('[data-k]').forEach(e=>e.oninput=()=>{const k=e.dataset.k;
     D.slides[cur][k]=k=='lines'?e.value.split('\n').filter(x=>x.trim()):(['shade','shadeheight'].includes(k)?+e.value:e.value);dirty=true;
     const act=document.activeElement.dataset.k,pos=e.selectionStart;render();const n=document.querySelector(`[data-k="${act}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}});
   document.querySelectorAll('[data-th]').forEach(e=>e.oninput=()=>{D.theme[e.dataset.th]=e.value;dirty=true;
-    $('#frame').innerHTML=slideHTML(D.slides[cur],D.theme);$('#state').textContent='(neišsaugota)'})}
+    $('#frame').innerHTML=slideHTML(D.slides[cur],D.theme);$('#state').textContent=L.unsaved})}
 $('#save').onclick=async()=>{const r=await fetch('/api/carousel/'+ID,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(D)});
-  dirty=!r.ok;$('#state').textContent=r.ok?'išsaugota':'KLAIDA saugant'};
-$('#add').onclick=()=>{D.slides.splice(cur+1,0,{lines:['Nauja skaidrė'],position:'bottom',shade:60,shadeheight:50});cur++;dirty=true;render()};
+  dirty=!r.ok;$('#state').textContent=r.ok?L.saved:L.saveerr};
+$('#add').onclick=()=>{D.slides.splice(cur+1,0,{lines:[L.newslide],position:'bottom',shade:60,shadeheight:50});cur++;dirty=true;render()};
 $('#del').onclick=()=>{if(D.slides.length>1){D.slides.splice(cur,1);cur=Math.max(0,cur-1);dirty=true;render()}};
 $('#up').onclick=()=>{if(cur>0){[D.slides[cur-1],D.slides[cur]]=[D.slides[cur],D.slides[cur-1]];cur--;dirty=true;render()}};
 $('#down').onclick=()=>{if(cur<D.slides.length-1){[D.slides[cur+1],D.slides[cur]]=[D.slides[cur],D.slides[cur+1]];cur++;dirty=true;render()}};
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault()}});
 fetch('/api/carousel/'+ID).then(r=>r.json()).then(d=>{D=d;render();if(EXPORT)document.body.dataset.ready='1'});
 </script></body></html>"""
+
+
+def render_studio():
+    lang = get_lang()
+    L = LABELS[lang]
+    return (STUDIO_HTML.replace("__L__", json.dumps(L, ensure_ascii=False).replace("</", "<\\/"))
+            .replace("__ADD__", L["add"]).replace("__DEL__", L["del"]).replace("__LANG__", lang))
 
 
 def list_carousels():
@@ -162,12 +188,12 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             idx = DASH / "index.html"
             links = "".join(f'<li><a href="/carousel/{c}">{c}</a></li>' for c in list_carousels())
-            extra = f'<div style="max-width:1200px;margin:0 auto;padding:0 16px 24px"><h3>Karuselių studija</h3><ul>{links}</ul></div>'
-            body = idx.read_text(encoding="utf-8") if idx.exists() else "<h1>Paleisk: python3 marketer.py build</h1>"
+            extra = f'<div style="max-width:1200px;margin:0 auto;padding:0 16px 24px"><h3>{LABELS[get_lang()]["studio"]}</h3><ul>{links}</ul></div>'
+            body = idx.read_text(encoding="utf-8") if idx.exists() else f"<h1>{LABELS[get_lang()]['run']}</h1>"
             return self.send(200, body.replace("</body>", extra + "</body>"))
         m = re.fullmatch(r"/carousel/([a-z0-9-]+)", path)
         if m and ID_RE.match(m.group(1)):
-            return self.send(200, STUDIO_HTML)
+            return self.send(200, render_studio())
         m = re.fullmatch(r"/api/carousel/([a-z0-9-]+)", path)
         if m and ID_RE.match(m.group(1)):
             f = CAR / f"{m.group(1)}.json"

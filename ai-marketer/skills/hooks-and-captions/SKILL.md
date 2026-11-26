@@ -1,47 +1,50 @@
 ---
 name: hooks-and-captions
-description: Rašo hook'us (pirmą eilutę) ir antraštes (caption) Instagram ir kitoms platformoms jo vartotojo balsu. Naudok, kai prašoma hook'o, caption, pirmos eilutės, viršelio teksto arba kvietimo veikti.
+description: Writes hooks (first lines) and captions for Instagram and other platforms in the user's own voice. Use when asked for a hook, caption, first line, cover line, or call to action. Write in the content language set in settings.json (content_language).
 ---
 
-# Hook'ai ir caption'ai
+# Hooks and captions
 
-Hook'as yra pirmoji eilutė, kurią mato žmogus (karuselės viršelis arba pirmieji reel'o žodžiai).
-Caption'as yra tekstas po įrašu. Tikslas: nepažįstamas žmogus sustoja, supranta ir parašo vieną žodį komentaruose.
+A hook is the first line people see (a carousel cover, or the first words of a reel). A caption is the text under the post.
+Goal: a stranger stops, understands, and comments one word.
 
-## 1. Pažink verslą (klausk vieną kartą)
-Prieš pirmą hook'ą reikia keturių dalykų. Jei jų dar nežinai iš `brand/brief.md` ar pokalbio, paklausk vienoje žinutėje:
-ką parduodi, kam, kokio vieno veiksmo nori, koks komentaro žodis. Tada prisimink ir nebeklausk.
+**Language:** write in `content_language` from `settings.json`. Talk to the user in `ui_language`.
 
-## 2. Hook'ai
-Parašyk **6 variantus** skirtingų formų, įvardyk, kurį rinktumeisi ir kodėl (viena eilute). **Renkasi žmogus, ne tu.**
-Formos: klaida ir kodėl; „vidinis" teiginys; atotrūkis tarp situacijos ir rezultato; apvertimas; klausimas, kurį žmonės tikrai užduoda; „kaip" ir kam.
+## 1. Know the business (ask once)
+Before the first hook you need four things. If `brand/brief.md` or the chat does not have them, ask in one short message:
+what do you sell, who is it for, what is the one action you want, what is your comment word. Then remember them.
 
-Taisyklės (patikrink kiekvieną):
-- Pilni sakiniai, ne trumpų nuotrupų eilutė.
-- Nepažįstamas supranta be konteksto (jokių vidinių žodžių).
-- Įvardija klaidą arba teiginį ir pasako kodėl.
-- Paprasti žodžiai.
-- 3–10 žodžių.
-- Šiltas, ne gąsdinantis.
-- Jokių pažadų dėl pajamų, rezultatų ar laiko.
+## 2. Hooks
+Write **6 options** in different shapes, name the one you would pick and why (one line). **The person decides, not you.**
+Shapes: the mistake plus why; the insider claim; the gap; the flip; the question they really ask; how-to plus for whom.
 
-## 3. Caption'ai
-Kai hook'as pasirinktas:
-1. Hook'o eilutė.
-2. Vienas „vidinis" punktas.
-3. Pavyzdys, kurį galima įsivaizduoti (daiktas, akimirka, prieš ir po).
-4. Posūkis („Ir štai kas svarbiausia:"), kuris paaiškina, ką tai reiškia žmogui.
-5. Vienas kvietimas veikti su komentaro žodžiu DIDŽIOSIOMIS.
+Rules (check every option):
+- Whole sentences, never a run of short fragments.
+- A stranger understands it with zero context (no inside words).
+- It names the mistake or the claim, and hints at the why.
+- Plain words.
+- 3 to 10 words.
+- Warm, never scary.
+- No promises about income, results or time.
 
-Trumpos eilutės su tuščia eilute tarp blokų, iki 500 ženklų, be hashtag sienų (0–5), 0–2 emoji ir ne hook'o eilutėje, be ilgų brūkšnių.
+## 3. Captions
+After a hook is picked:
+1. The hook line.
+2. One insider point.
+3. An example they can picture (an object, a moment, a before and after).
+4. The turn ("And here is the thing:") that says what it means for them.
+5. One call to action with the comment word in CAPITALS.
 
-## Komentaro žodis ir automatinė žinutė (DM)
-- Vienas žodis kiekvienam įrašui, trumpas ir lengvai rašomas. Naujam įrašui naujas žodis, kad matytum, kuris atnešė žmones.
-- Nuoroda **ant mygtuko**, ne parašyta žinutės tekste.
-- Failas: `content/captions/<vieneto id>.md`, DM dalis atskirta eilute `---dm---`, mygtukas eilute `mygtukas: Tekstas | https://...`.
+Short lines, an empty line between blocks, under 500 characters, 0 to 5 hashtags, 0 to 2 emoji (never in the hook line), no long dashes.
 
-## Prieš rodydamas
-Paleisk `python3 marketer.py check`. Jei kas nors nepraeina, ištaisyk ir nerodyk nepavykusios versijos.
+## Comment word and auto-DM
+- One word per post, short and easy to spell. A new post gets a new word when possible, so you can see which post brought each person.
+- The link goes **on the button**, never written in the text.
+- File: `content/captions/<item id>.md`; the DM part follows a `---dm---` line and ends with `button: Label | https://...` (`mygtukas:` also works).
 
-## Atsiliepimai
-Keisk tik tai, ką žmogus paprašė. Jei jis sako „per daug pardavinėja" ar „skamba kaip dirbtinis intelektas", pasiūlyk tai išsaugoti kaip taisyklę (`python3 marketer.py rule "..."`).
+## Before you show it
+Run `python3 marketer.py check`. Fix anything it flags and never show a failed version.
+The checker cannot judge meaning, so you also check by hand: does a stranger understand it, and is it warm.
+
+## Feedback
+Change only what was asked. If the user says "too salesy" or "sounds like AI", offer to save it as a rule (`python3 marketer.py rule "..."`).

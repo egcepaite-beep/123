@@ -9,6 +9,9 @@ brief + balsas + taisyklės  →  strategija  →  savaitės planas  →  gamyba
                                       ↑___________________________ pamokos ___________________________________|
 ```
 
+## Kalbos
+`settings.json` turi dvi nepriklausomas kalbas: `ui_language` (skydelis, pranešimai, studija) ir `content_language` (kalba, kuria kuriamas turinys ir pagal kurią tikrinamos taisyklės). Palaikoma `lt` ir `en`. Laikinai pakeisti galima per `MARKETER_LANG=en` ir `MARKETER_CONTENT_LANG=en`.
+
 ## Greita pradžia
 ```bash
 cd ai-marketer
@@ -19,13 +22,14 @@ python3 marketer.py new-week       # tuščias savaitės planas, hook'us užpild
 python3 marketer.py status w48-05 scheduled   # tik po tavo „taip"
 python3 marketer.py review         # savaitės peržiūra iš metrics/*.csv
 python3 marketer.py serve          # studija: http://127.0.0.1:8765 (skydelis + Carousel Studio)
-python3 marketer.py export-carousel pirma-karusele   # PNG 1080x1350 į output/ (reikia: pip install playwright && playwright install chromium)
+python3 marketer.py export-carousel first-carousel   # PNG 1080x1350 į output/ (reikia: pip install playwright && playwright install chromium)
 ```
 Veikia tik su Python 3 (be papildomų bibliotekų). Dirbk su Claude šiame aplanke: jis perskaito `CLAUDE.md`.
 
 ## Aplankai
 | Kelias | Paskirtis |
 |---|---|
+| `settings.json` | sąsajos ir turinio kalbos |
 | `brand/` | brief, balsas (`voice.md`, `voice.json`), taisyklės, pamokos |
 | `data/campaigns.json` | kampanijos, fazės, pilieriai |
 | `data/plan/` | savaitės planai (vienetai ir būsenos) |

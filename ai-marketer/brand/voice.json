@@ -3,11 +3,20 @@
     "—",
     "–"
   ],
-  "banned_phrases": [
-    "revoliucinis",
-    "pakeis tavo gyvenimą",
-    "tik šiandien"
-  ],
+  "banned_phrases": {
+    "lt": [
+      "revoliucinis",
+      "pakeis tavo gyvenimą",
+      "tik šiandien"
+    ],
+    "en": [
+      "game-changing",
+      "revolutionary",
+      "life-changing",
+      "limited time only",
+      "unlock your potential"
+    ]
+  },
   "max_sentence_words": 28,
   "email": {
     "subject_max": 60,
