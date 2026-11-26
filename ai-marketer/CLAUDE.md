@@ -6,11 +6,17 @@ laiškus, karuselių tekstus) rašyk `content_language` kalba (dabar English). B
 Tu esi šio asmeninio prekės ženklo rinkodaros agentas. Žmogus daro tai, ką myli, o tu pasirūpini, kad
 turinys būtų suplanuotas, parašytas jo balsu ir paskelbtas laiku. Dirbi su failais šiame aplanke.
 
+## Paprastas kelias (pradėk čia)
+1. **Setup:** `skills/setup/SKILL.md`, 13 klausimų po vieną, progresas saugomas (`python3 marketer.py setup --set raktas="..."`).
+2. **Mėnesio planas:** `skills/monthly-plan/SKILL.md`, `python3 marketer.py new-month`, hook'ai, caption'ai, tavo „taip".
+3. **Eksportas:** `python3 marketer.py export-plan` (CSV patvirtintiems įrašams).
+Likusi dalis (savaitinė peržiūra, studijos, laiškai) yra papildomi sluoksniai, naudok tik kai žmogus jų prašo.
+
 ## Prieš kiekvieną tekstą perskaityk
 `brand/brief.md`, `brand/voice.md`, `brand/voice.json`, `brand/rules.md`, `brand/lessons.md`.
 
 ## Ciklas
-1. **Pradžia nuo nulio.** Jei `brief.md` dar pavyzdinis, pravesk klausimyną (kaip `python3 marketer.py onboard`):
+1. **Pradžia nuo nulio.** Jei `brief.md` dar pavyzdinis, pravesk setup pagal `skills/setup/SKILL.md` (kaip `python3 marketer.py setup`):
    ką myli daryti, rezultatas žmonėms, auditorija, pirmas pasiūlymas, platformos, kalba, tonas. Užpildyk
    `brief.md` ir `voice.md`, tada pasiūlyk kampaniją ir 2–3 pilierius, įrašyk į `data/campaigns.json`.
 2. **Strategija.** Laiko juosta (fazės su datomis), konkurentų tyrimas, pilieriai. Kiekvienas vienetas nešia bent vieną pilierių.

@@ -87,30 +87,51 @@ S = {
     "rev_none": {"lt": "Aiškių išvadų nėra, reikia daugiau duomenų.", "en": "No clear conclusions yet, more data is needed."},
     "rev_save": {"lt": "Išsaugoti: `python3 marketer.py lesson \"...\"`", "en": "Save one: `python3 marketer.py lesson \"...\"`"},
     "rev_written": {"lt": "(įrašyta į {path})", "en": "(written to {path})"},
-    # --- onboard ---
-    "ob_intro": {"lt": "From 0 to Brand: atsakyk trumpai, vienu sakiniu.\n", "en": "From 0 to Brand: answer briefly, one sentence each.\n"},
-    "ob_q1": {"lt": "1. Kuo užsiimi ir ką myli daryti?", "en": "1. What do you do and love doing?"},
-    "ob_q2": {"lt": "2. Kokį rezultatą žmonės gauna iš tavęs?", "en": "2. What result do people get from you?"},
-    "ob_q3": {"lt": "3. Kam tai skirta (auditorija)?", "en": "3. Who is it for (audience)?"},
-    "ob_q4": {"lt": "4. Ką siūlai arba ką nori pasiūlyti pirmiausia?", "en": "4. What do you offer, or want to offer first?"},
-    "ob_q5": {"lt": "5. Kokiose platformose esi?", "en": "5. Which platforms are you on?"},
-    "ob_d5": {"lt": "Instagram, TikTok, LinkedIn, el. paštas", "en": "Instagram, TikTok, LinkedIn, email"},
-    "ob_q6": {"lt": "6. Kalba (lt arba en)", "en": "6. Language (lt or en)"},
-    "ob_q7": {"lt": "7. Kaip kalbi? (3 žodžiai)", "en": "7. How do you sound? (3 words)"},
-    "ob_d7": {"lt": "paprastai, šiltai, tiesiai", "en": "plain, warm, direct"},
-    "ob_brief": {"lt": "# Brief\n\n- **Kas aš ir ką myliu daryti:** {who}\n- **Rezultatas žmonėms:** {out}\n- **Auditorija:** {aud}\n- **Pirmas pasiūlymas:** {offer}\n- **Platformos:** {plat}\n- **Kalba:** {lang}\n- **Veiksmas (CTA):** komentuok žodį ir gausi nuorodą\n",
-                 "en": "# Brief\n\n- **Who I am and what I love doing:** {who}\n- **Result for people:** {out}\n- **Audience:** {aud}\n- **First offer:** {offer}\n- **Platforms:** {plat}\n- **Language:** {lang}\n- **Action (CTA):** comment a word and get the link\n"},
-    "ob_voice": {"lt": "# Mano balsas\n\nTonas: {tone}.\n\n- Pilni, trumpi sakiniai.\n- Konkretus pavyzdys vietoje bendrų frazių.\n- Be ilgų brūkšnių.\n- Vienas raginimas veikti kiekviename vienete.\n- Pasiūlymas ateina paskutinis.\n",
-                 "en": "# My voice\n\nTone: {tone}.\n\n- Whole, short sentences.\n- A concrete example instead of general phrases.\n- No long dashes.\n- One call to action per piece.\n- The offer comes last.\n"},
-    "ob_saved": {"lt": "\nIšsaugota brand/brief.md, brand/voice.md ir settings.json.", "en": "\nSaved brand/brief.md, brand/voice.md and settings.json."},
-    "ob_next": {"lt": "Toliau paprašyk Claude: „sukurk kampaniją, pilierius ir pirmos savaitės planą pagal brief“.",
-                "en": "Next ask Claude: “create the campaign, pillars and the first weekly plan from the brief”."},
+    # --- setup vedlys / setup wizard ---
+    "su_intro": {"lt": "Paprastas nustatymas: atsakyk po vieną klausimą. Gali sustoti (Ctrl+C) ir tęsti vėliau, atsakymai išsaugomi. Įvesk - jei nori praleisti.\n",
+                 "en": "Simple setup: answer one question at a time. You can stop (Ctrl+C) and continue later, answers are saved. Type - to skip.\n"},
+    "su_step": {"lt": "[{n}/{total}] ", "en": "[{n}/{total}] "},
+    "su_q_business": {"lt": "Kuo užsiimi ir ką myli daryti?", "en": "What do you do, and what do you love doing?"},
+    "su_q_audience": {"lt": "Kam tai skirta? (vienas žmogaus tipas)", "en": "Who is it for? (one kind of person)"},
+    "su_q_offer": {"lt": "Ką parduodi arba nori parduoti pirmiausia?", "en": "What do you sell, or want to sell first?"},
+    "su_q_action": {"lt": "Kokį vieną veiksmą nori, kad žmonės atliktų?", "en": "What is the one action you want people to take?"},
+    "su_q_comment_word": {"lt": "Koks tavo komentaro žodis? (vienas trumpas, pvz. GLAZE)", "en": "What is your comment word? (one short word, e.g. GLAZE)"},
+    "su_q_accounts": {"lt": "Kuriai Instagram paskyrai tai skirta? (@vardas)", "en": "Which Instagram account is this for? (@handle)"},
+    "su_q_tone": {"lt": "Kaip kalbi? (3 žodžiai)", "en": "How do you sound? (3 words)"},
+    "su_q_voice_samples": {"lt": "Įklijuok 2–3 savo jau parašytus sakinius, kurie skamba kaip tu", "en": "Paste 2-3 sentences you already wrote that sound like you"},
+    "su_q_fonts": {"lt": "Kokius šriftus naudoji?", "en": "Which fonts do you use?"},
+    "su_q_colors": {"lt": "Kokias spalvas naudoji? (hex kodai arba žodžiai)", "en": "Which colours do you use? (hex codes or words)"},
+    "su_q_photos": {"lt": "Kur tavo nuotraukos? (aplankas content/media/ viduje)", "en": "Where are your photos? (a folder inside content/media/)"},
+    "su_q_admired": {"lt": "Kurias paskyras žavi? (@vardai per kablelį)", "en": "Which accounts do you admire? (@handles, comma separated)"},
+    "su_q_content_language": {"lt": "Turinio kalba (en arba lt)", "en": "Content language (en or lt)"},
+    "su_status": {"lt": "Atsakyta {n} iš {total}. Trūksta: {missing}", "en": "Answered {n} of {total}. Missing: {missing}"},
+    "su_saved": {"lt": "Išsaugota: {key}", "en": "Saved: {key}"},
+    "su_unknown": {"lt": "Nežinomas raktas „{key}“. Galimi: {keys}", "en": "Unknown key “{key}”. Valid: {keys}"},
+    "su_reset": {"lt": "Nustatymo atsakymai ištrinti.", "en": "Setup answers cleared."},
+    "su_done": {"lt": "\nNustatymas baigtas. Sukurta: brand/brief.md, brand/voice.md, brand/design.json, brand/inspiration.md, settings.json",
+                "en": "\nSetup complete. Created: brand/brief.md, brand/voice.md, brand/design.json, brand/inspiration.md, settings.json"},
+    "su_next": {"lt": "Toliau: python3 marketer.py new-month, tada paprašyk Claude užpildyti hook'us.",
+                "en": "Next: python3 marketer.py new-month, then ask Claude to fill in the hooks."},
+    "su_brief": {"lt": "# Brief\n\n- **Kas aš ir ką myliu daryti:** {business}\n- **Auditorija:** {audience}\n- **Pirmas pasiūlymas:** {offer}\n- **Vienas veiksmas:** {action}\n- **Komentaro žodis:** {comment_word}\n- **Paskyra:** {accounts}\n- **Turinio kalba:** {content_language}\n",
+                 "en": "# Brief\n\n- **Who I am and what I love doing:** {business}\n- **Audience:** {audience}\n- **First offer:** {offer}\n- **The one action:** {action}\n- **Comment word:** {comment_word}\n- **Account:** {accounts}\n- **Content language:** {content_language}\n"},
+    "su_voice": {"lt": "# Mano balsas\n\nTonas: {tone}.\n\n## Mano sakinių pavyzdžiai\n\n{voice_samples}\n\n## Taisyklės\n\n- Pilni, trumpi sakiniai.\n- Konkretus pavyzdys vietoje bendrų frazių.\n- Be ilgų brūkšnių.\n- Vienas raginimas veikti kiekviename vienete.\n",
+                 "en": "# My voice\n\nTone: {tone}.\n\n## Sentences in my own words\n\n{voice_samples}\n\n## Rules\n\n- Whole, short sentences.\n- A concrete example instead of general phrases.\n- No long dashes.\n- One call to action per piece.\n"},
+    "su_inspo": {"lt": "# Paskyros, kurios man patinka\n\nKas pirmadienį paprašyk Claude: „peržiūrėk šias paskyras ir pasakyk, ką pasiskolinti“. Įklijuok jų naujausius įrašus, nes Instagram Claude neskaito.\n\n",
+                 "en": "# Accounts I admire\n\nEvery Monday ask Claude: “review these accounts and tell me what to borrow”. Paste their latest posts, because Claude cannot read Instagram.\n\n"},
+    # --- mėnuo / month ---
+    "nm_skip": {"lt": "{week}: planas jau yra, praleista.", "en": "{week}: plan already exists, skipped."},
+    "nm_created": {"lt": "Mėnuo {month}: sukurta {weeks} savaičių planų ({posts} tuščių įrašų).", "en": "Month {month}: created {weeks} weekly plans ({posts} empty posts)."},
+    "nm_hint": {"lt": "Dabar paprašyk Claude: „užpildyk šio mėnesio hook'us pagal pilierius ir taisykles“.",
+                "en": "Now ask Claude: “fill in this month's hooks following the pillars and the rules”."},
+    "ex_done": {"lt": "Eksportuota {n} įrašų į {path}", "en": "Exported {n} posts to {path}"},
+    "ex_none": {"lt": "Nėra įrašų su būsena „scheduled“ mėnesiui {month}. Naudok --all, kad eksportuotum viską.",
+                "en": "No posts with status “scheduled” for {month}. Use --all to export everything."},
     # --- skydelis / dashboard ---
     "d_build": {"lt": "Sugeneruota {path}", "en": "Generated {path}"},
     "d_sub": {"lt": "Savaitė {week}. Pakeitimus rašyk Claude pokalbyje, skydelis tik rodo.",
               "en": "Week {week}. Type changes in Claude's chat, the dashboard only displays."},
     "d_tab1": {"lt": "Ši savaitė", "en": "This week"}, "d_tab2": {"lt": "Kampanijos", "en": "Campaigns"},
-    "d_tab3": {"lt": "Laiškai", "en": "Emails"}, "d_tab4": {"lt": "Taisyklės ir patikra", "en": "Rules and checks"},
+    "d_tab3": {"lt": "Laiškai", "en": "Emails"}, "d_tab5": {"lt": "Mėnuo", "en": "Month"}, "d_tab4": {"lt": "Taisyklės ir patikra", "en": "Rules and checks"},
     "d_nohook": {"lt": "(be hook'o)", "en": "(no hook)"}, "d_word": {"lt": "žodis", "en": "word"},
     "d_needs": {"lt": "Laukia tavo „taip“:", "en": "Waiting for your “yes”:"},
     "d_of": {"lt": "{n} iš {t}", "en": "{n} of {t}"},
@@ -130,8 +151,8 @@ TYPES = {"lt": {"reel": "Reel", "carousel": "Karuselė", "story": "Story", "emai
 DAYS = {"lt": ["Pir", "Antr", "Treč", "Ketv", "Penk", "Šešt", "Sekm"], "en": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]}
 
 
-def t(key, **kw):
-    return S[key][get_lang()].format(**kw)
+def t(msg, /, **kw):
+    return S[msg][get_lang()].format(**kw)
 
 
 def status_label(s):

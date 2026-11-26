@@ -7,7 +7,9 @@ Kūrybą (hook'us, tekstus, taisymus) atlieka Claude pokalbyje, kuris skaito
 CLAUDE.md ir brand/ aplanką.
 
 Komandos:
-  python3 marketer.py onboard            klausimynas: sukuria brief.md ir voice.md
+  python3 marketer.py setup              vedlys (išsaugo progresą): brief, balsas, dizainas, įkvėpimas
+  python3 marketer.py new-month [YYYY-MM]  mėnesio planas (3 įrašai per savaitę, Instagram)
+  python3 marketer.py export-plan [YYYY-MM] [--all]  CSV su patvirtintais įrašais (output/)
   python3 marketer.py build              sugeneruoja dashboard/index.html
   python3 marketer.py check              patikrina laiškus ir tekstus pagal balso taisykles
   python3 marketer.py status ID BŪSENA   keičia vieneto būseną (patvirtinimo vartai)
@@ -242,16 +244,20 @@ def cmd_lesson(a):
     print(t("lesson_saved"))
 
 
-def cmd_new_week(a):
-    week = a.week or current_week()
-    target = PLAN / f"{week}.json"
-    if target.exists():
-        sys.exit(t("week_exists", name=target.name))
+RHYTHMS = {
+    "full": {0: "reel", 1: "story", 2: "reel", 3: "carousel", 4: "reel", 5: "story", 6: "email"},
+    "ig": {0: "reel", 2: "carousel", 4: "story"},
+}
+
+
+def make_week(week, rhythm):
+    """Sukuria tuščią savaitės planą. Kampanija be fazių laikoma nuolatine (evergreen)."""
     monday = week_monday(week)
-    items = []
-    n = 1
+    items, n = [], 1
     for c in campaigns():
         phase = None
+        if not c["phases"]:
+            phase = "evergreen"
         for off in range(7):
             day = monday + dt.timedelta(days=off)
             for ph in c["phases"]:
@@ -260,17 +266,75 @@ def cmd_new_week(a):
         if phase is None:
             continue
         pillars = [p["id"] for p in c["pillars"]]
-        # numatytasis ritmas: reel P/Tr/Pn, story Ant/Pn/Št, karuselė Ket, laiškas Pr/Sk
-        rhythm = {0: "reel", 1: "story", 2: "reel", 3: "carousel", 4: "reel", 5: "story", 6: "email"}
-        for off, typ in rhythm.items():
+        for off, typ in RHYTHMS[rhythm].items():
             day = monday + dt.timedelta(days=off)
             items.append({"id": f"{week[-3:].lower()}-{n:02d}", "day": str(day), "time": "18:00",
                           "type": typ, "campaign": c["id"], "pillar": pillars[(n - 1) % len(pillars)],
                           "hook": "", "comment_word": "", "status": "idea", "phase": phase})
             n += 1
-    save_json(target, {"week": week, "items": items})
-    print(t("week_created", path=target.relative_to(ROOT), n=len(items)))
+    save_json(PLAN / f"{week}.json", {"week": week, "items": items})
+    return len(items)
+
+
+def cmd_new_week(a):
+    week = a.week or current_week()
+    target = PLAN / f"{week}.json"
+    if target.exists():
+        sys.exit(t("week_exists", name=target.name))
+    n = make_week(week, a.rhythm)
+    print(t("week_created", path=target.relative_to(ROOT), n=n))
     print(t("week_hint"))
+
+
+def cmd_new_month(a):
+    if a.month:
+        y, m = map(int, a.month.split("-"))
+    else:
+        nxt = dt.date.today().replace(day=28) + dt.timedelta(days=4)
+        y, m = nxt.year, nxt.month
+    month = f"{y}-{m:02d}"
+    d, weeks = dt.date(y, m, 1), []
+    while d.month == m:
+        if d.weekday() == 0:
+            iso = d.isocalendar()
+            weeks.append(f"{iso[0]}-W{iso[1]:02d}")
+        d += dt.timedelta(days=1)
+    made = posts = 0
+    for w in weeks:
+        if (PLAN / f"{w}.json").exists():
+            print(t("nm_skip", week=w))
+            continue
+        posts += make_week(w, a.rhythm)
+        made += 1
+    print(t("nm_created", month=month, weeks=made, posts=posts))
+    print(t("nm_hint"))
+
+
+def caption_text(item_id):
+    f = ROOT / "content" / "captions" / f"{item_id}.md"
+    return f.read_text(encoding="utf-8").partition("---dm---")[0].strip() if f.exists() else ""
+
+
+def cmd_export_plan(a):
+    month = a.month or dt.date.today().strftime("%Y-%m")
+    rows = []
+    for pf in plan_files():
+        for it in load_json(pf)["items"]:
+            if it["day"].startswith(month) and (a.all or it["status"] == "scheduled"):
+                rows.append({"date": it["day"], "time": it.get("time", ""), "type": it["type"], "campaign": it["campaign"],
+                             "pillar": it["pillar"], "hook": it.get("hook", ""), "caption": caption_text(it["id"]),
+                             "comment_word": it.get("comment_word", ""), "status": it["status"], "id": it["id"]})
+    if not rows:
+        print(t("ex_none", month=month))
+        return 1
+    rows.sort(key=lambda r: (r["date"], r["time"]))
+    out = ROOT / "output" / f"plan-{month}.csv"
+    out.parent.mkdir(exist_ok=True)
+    with out.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    print(t("ex_done", n=len(rows), path=out.relative_to(ROOT)))
 
 
 def score(row):
@@ -323,22 +387,72 @@ def ask(q, default=""):
     return ans or default
 
 
-def cmd_onboard(_):
-    print(t("ob_intro"))
-    who = ask(t("ob_q1"))
-    out = ask(t("ob_q2"))
-    aud = ask(t("ob_q3"))
-    offer = ask(t("ob_q4"))
-    plat = ask(t("ob_q5"), t("ob_d5"))
-    lang = ask(t("ob_q6"), get_content_lang()).lower()
-    lang = lang if lang in LANGS else get_content_lang()
-    tone = ask(t("ob_q7"), t("ob_d7"))
-    (BRAND / "brief.md").write_text(t("ob_brief", who=who, out=out, aud=aud, offer=offer, plat=plat, lang=lang), encoding="utf-8")
-    (BRAND / "voice.md").write_text(t("ob_voice", tone=tone), encoding="utf-8")
-    cfg = {"ui_language": get_lang(), "content_language": lang}
-    (ROOT / "settings.json").write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
-    print(t("ob_saved"))
-    print(t("ob_next"))
+SETUP_STEPS = ["business", "audience", "offer", "action", "comment_word", "accounts", "tone",
+               "voice_samples", "fonts", "colors", "photos", "admired", "content_language"]
+SETUP_DEFAULTS = {"fonts": "Georgia, Inter", "colors": "#1d1a17, #ffffff", "photos": "photos",
+                  "tone": "plain, warm, direct", "content_language": "en"}
+SETUP_FILE = DATA / "setup.json"
+
+
+def setup_answers():
+    return load_json(SETUP_FILE)["answers"] if SETUP_FILE.exists() else {}
+
+
+def save_setup(ans):
+    save_json(SETUP_FILE, {"answers": ans})
+
+
+def split_list(v):
+    return [x.strip() for x in re.split(r"[,\n]", v) if x.strip()]
+
+
+def finalize_setup(ans):
+    lang = ans.get("content_language", "en")
+    lang = lang if lang in LANGS else "en"
+    ans = dict(ans, content_language=lang)
+    (BRAND / "brief.md").write_text(t("su_brief", **ans), encoding="utf-8")
+    quotes = "\n".join(f"> {l}" for l in ans.get("voice_samples", "").splitlines() if l.strip()) or "> -"
+    (BRAND / "voice.md").write_text(t("su_voice", **dict(ans, voice_samples=quotes)), encoding="utf-8")
+    save_json(BRAND / "design.json", {"fonts": split_list(ans.get("fonts", "")), "colors": split_list(ans.get("colors", "")),
+                                      "photos_folder": ans.get("photos", "photos")})
+    handles = [h if h.startswith("@") else "@" + h for h in split_list(ans.get("admired", ""))]
+    (BRAND / "inspiration.md").write_text(t("su_inspo") + "\n".join(f"- {h}" for h in handles) + "\n", encoding="utf-8")
+    (ROOT / "settings.json").write_text(json.dumps(
+        {"ui_language": get_lang(), "content_language": lang, "accounts": split_list(ans.get("accounts", ""))}, indent=2) + "\n", encoding="utf-8")
+    print(t("su_done"))
+    print(t("su_next"))
+
+
+def cmd_setup(a):
+    if a.reset:
+        SETUP_FILE.unlink(missing_ok=True)
+        print(t("su_reset"))
+        return 0
+    ans = setup_answers()
+    for kv in a.set or []:
+        key, _, val = kv.partition("=")
+        if key not in SETUP_STEPS:
+            sys.exit(t("su_unknown", key=key, keys=", ".join(SETUP_STEPS)))
+        ans[key] = "" if val.strip() == "-" else val.strip()
+        save_setup(ans)
+        print(t("su_saved", key=key))
+    missing = [k for k in SETUP_STEPS if k not in ans]
+    interactive = not a.set and not a.status and sys.stdin.isatty()
+    if interactive and missing:
+        print(t("su_intro"))
+        for k in missing:
+            n = SETUP_STEPS.index(k) + 1
+            val = ask(t("su_step", n=n, total=len(SETUP_STEPS)) + t(f"su_q_{k}"), SETUP_DEFAULTS.get(k, ""))
+            ans[k] = "" if val == "-" else val
+            save_setup(ans)
+        missing = []
+    if missing:
+        print(t("su_status", n=len(ans), total=len(SETUP_STEPS), missing=", ".join(missing)))
+        return 0
+    if not a.status:
+        finalize_setup(ans)
+    else:
+        print(t("su_status", n=len(ans), total=len(SETUP_STEPS), missing="-"))
 
 
 # ---------- skydelis ----------
@@ -368,6 +482,9 @@ section{display:none}section.on{display:block}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:14px}
 .issue{color:var(--bad)}.good{color:var(--ok)}ul{padding-left:18px}
 .big{font:600 34px/1 Georgia,serif}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.mini{font-size:12px;padding:4px 6px;margin-bottom:4px}
+.month td{vertical-align:top;border:1px solid var(--line);min-width:110px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(7,150px)}}
 """
 
@@ -379,6 +496,10 @@ document.querySelector('nav button').click();"""
 
 def e(s):
     return html.escape(str(s))
+
+
+def short(text, n=34):
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
 
 
 def md_list(path):
@@ -395,6 +516,7 @@ def cmd_build(_):
     cur = next((p for p in plans if p["week"] == week), plans[-1] if plans else {"week": week, "items": []})
     items = cur["items"]
     counts = {s: sum(1 for i in items if i["status"] == s) for s in STATUSES}
+    all_items_all = [i for p in plans for i in p["items"]]
 
     # savaitė
     steps = "".join(f'<div class="step"><b>{counts[s]}</b>{e(status_label(s))}</div>' for s in STATUSES)
@@ -417,8 +539,29 @@ def cmd_build(_):
         week_html += '<div class="card"><b>' + t("d_needs") + '</b><ul>' + "".join(
             f'<li>{e(i["id"])}: {e(i["hook"])} <code>python3 marketer.py status {e(i["id"])} scheduled</code></li>' for i in needs) + "</ul></div>"
 
+    # mėnuo
+    mkey = str(monday)[:7]
+    rows_by_monday = {}
+    for it in all_items_all:
+        if it["day"].startswith(mkey):
+            d = dt.date.fromisoformat(it["day"])
+            rows_by_monday.setdefault(d - dt.timedelta(days=d.weekday()), []).append(it)
+    mrows = ""
+    for mon in sorted(rows_by_monday):
+        cells = ""
+        for off in range(7):
+            d = mon + dt.timedelta(days=off)
+            cell = "".join(
+                f'<div class="item mini" style="--c:{e(camps.get(i["campaign"], {}).get("color", "#888"))}">'
+                f'<span class="dot s-{e(i["status"])}"></span><b>{e(type_label(i["type"]))}</b><br>{e(short(i.get("hook") or ""))}</div>'
+                for i in sorted(rows_by_monday[mon], key=lambda x: x.get("time", "")) if i["day"] == str(d))
+            cells += f"<td>{'<small>' + d.strftime('%m-%d') + '</small>' if cell or d.month == monday.month else ''}{cell}</td>"
+        mrows += f"<tr>{cells}</tr>"
+    month_html = (f'<div class="card"><h3>{mkey}</h3><table class="month"><tr>' + "".join(f"<th>{e(n)}</th>" for n in day_names())
+                  + f"</tr>{mrows}</table></div>")
+
     # kampanijos
-    all_items = [i for p in plans for i in p["items"]]
+    all_items = all_items_all
     camp_html = []
     for c in camps.values():
         rows = ""
@@ -452,9 +595,9 @@ def cmd_build(_):
     page = f"""<!doctype html><html lang="{get_lang()}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>From 0 to Brand</title><style>{CSS}</style></head><body><div class="wrap">
 <h1>From 0 to <em>Brand</em></h1><p class="sub">{e(t("d_sub", week=cur["week"]))}</p>
-<nav><button data-t="t1">{t("d_tab1")}</button><button data-t="t2">{t("d_tab2")}</button><button data-t="t3">{t("d_tab3")}</button><button data-t="t4">{t("d_tab4")}</button></nav>
+<nav><button data-t="t1">{t("d_tab1")}</button><button data-t="t5">{t("d_tab5")}</button><button data-t="t2">{t("d_tab2")}</button><button data-t="t3">{t("d_tab3")}</button><button data-t="t4">{t("d_tab4")}</button></nav>
 <section id="t1">{week_html}</section><section id="t2">{"".join(camp_html)}</section>
-<section id="t3">{email_html}</section><section id="t4">{learn_html}</section>
+<section id="t5">{month_html}</section><section id="t3">{email_html}</section><section id="t4">{learn_html}</section>
 </div><script>{JS}</script></body></html>"""
     out = DASH / "index.html"
     out.write_text(page, encoding="utf-8")
@@ -464,11 +607,18 @@ def cmd_build(_):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("onboard").set_defaults(f=cmd_onboard)
+    for name in ("setup", "onboard"):
+        s = sub.add_parser(name)
+        s.add_argument("--set", action="append", metavar="KEY=VALUE")
+        s.add_argument("--status", action="store_true")
+        s.add_argument("--reset", action="store_true")
+        s.set_defaults(f=cmd_setup)
     sub.add_parser("build").set_defaults(f=cmd_build)
     sub.add_parser("check").set_defaults(f=cmd_check)
     s = sub.add_parser("status"); s.add_argument("id"); s.add_argument("state"); s.set_defaults(f=cmd_status)
-    s = sub.add_parser("new-week"); s.add_argument("week", nargs="?"); s.set_defaults(f=cmd_new_week)
+    s = sub.add_parser("new-week"); s.add_argument("week", nargs="?"); s.add_argument("--rhythm", choices=list(RHYTHMS), default="full"); s.set_defaults(f=cmd_new_week)
+    s = sub.add_parser("new-month"); s.add_argument("month", nargs="?"); s.add_argument("--rhythm", choices=list(RHYTHMS), default="ig"); s.set_defaults(f=cmd_new_month)
+    s = sub.add_parser("export-plan"); s.add_argument("month", nargs="?"); s.add_argument("--all", action="store_true"); s.set_defaults(f=cmd_export_plan)
     s = sub.add_parser("review"); s.add_argument("week", nargs="?"); s.set_defaults(f=cmd_review)
     s = sub.add_parser("rule"); s.add_argument("text"); s.set_defaults(f=cmd_rule)
     s = sub.add_parser("lesson"); s.add_argument("text"); s.set_defaults(f=cmd_lesson)
