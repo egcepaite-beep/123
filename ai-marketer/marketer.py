@@ -15,6 +15,8 @@ Komandos:
   python3 marketer.py review [YYYY-Www]  savaitinė peržiūra pagal metrics/*.csv
   python3 marketer.py rule "tekstas"     prideda taisyklę į brand/rules.md
   python3 marketer.py lesson "tekstas"   prideda pamoką į brand/lessons.md
+  python3 marketer.py serve [PORT]       paleidžia studiją (http://127.0.0.1:8765)
+  python3 marketer.py export-carousel ID eksportuoja karuselę į PNG (output/ID/)
 """
 import argparse
 import csv
@@ -417,6 +419,10 @@ def main():
     s = sub.add_parser("review"); s.add_argument("week", nargs="?"); s.set_defaults(f=cmd_review)
     s = sub.add_parser("rule"); s.add_argument("text"); s.set_defaults(f=cmd_rule)
     s = sub.add_parser("lesson"); s.add_argument("text"); s.set_defaults(f=cmd_lesson)
+    s = sub.add_parser("serve"); s.add_argument("port", nargs="?", type=int, default=8765)
+    s.set_defaults(f=lambda a: __import__("studio").serve(a.port))
+    s = sub.add_parser("export-carousel"); s.add_argument("id")
+    s.set_defaults(f=lambda a: __import__("studio").export_carousel(a.id))
     a = p.parse_args()
     sys.exit(a.f(a) or 0)
 

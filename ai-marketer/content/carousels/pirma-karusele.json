@@ -1,0 +1,64 @@
+{
+  "title": "5 žingsniai nuo idėjos iki paskelbto įrašo",
+  "theme": {
+    "bg": "#1d1a17",
+    "fg": "#ffffff"
+  },
+  "slides": [
+    {
+      "kicker": "viskas, ko reikia",
+      "lines": [
+        "Nuo idėjos",
+        "*iki paskelbto įrašo"
+      ],
+      "tag": "5 žingsniai",
+      "position": "bottom",
+      "shade": 60,
+      "shadeheight": 50
+    },
+    {
+      "kicker": "1 žingsnis",
+      "lines": [
+        "Pradėk nuo",
+        "*vieno žmogaus"
+      ],
+      "tag": "kam rašai?",
+      "position": "center",
+      "shade": 0,
+      "shadeheight": 50
+    },
+    {
+      "kicker": "2 žingsnis",
+      "lines": [
+        "Parašyk vieną",
+        "*aiškią mintį"
+      ],
+      "tag": "ne penkias",
+      "position": "center",
+      "shade": 0,
+      "shadeheight": 50
+    },
+    {
+      "kicker": "3 žingsnis",
+      "lines": [
+        "Leisk sistemai",
+        "*paruošti formatus"
+      ],
+      "tag": "reel, karuselė, laiškas",
+      "position": "center",
+      "shade": 0,
+      "shadeheight": 50
+    },
+    {
+      "kicker": "pabaiga",
+      "lines": [
+        "Nori sistemos?",
+        "*Parašyk SISTEMA"
+      ],
+      "tag": "gausi nuorodą",
+      "position": "bottom",
+      "shade": 60,
+      "shadeheight": 50
+    }
+  ]
+}

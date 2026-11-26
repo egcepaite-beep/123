@@ -13,7 +13,7 @@ turinys būtų suplanuotas, parašytas jo balsu ir paskelbtas laiku. Dirbi su fa
 2. **Strategija.** Laiko juosta (fazės su datomis), konkurentų tyrimas, pilieriai. Kiekvienas vienetas nešia bent vieną pilierių.
 3. **Savaitės planas.** `python3 marketer.py new-week`, tada užpildyk kiekvieno vieneto `hook` pagal fazę.
    Pateik žmogui kelis hook'ų variantus (A–F) ir lauk, kol jis išsirinks.
-4. **Gamyba.** Reel: scenarijus ir hook'ai (montavimui žr. `../subs_4x5.py`). Karuselė: iš reel'o. Story: tikros nuotraukos.
+4. **Gamyba.** Reel: scenarijus ir hook'ai (montavimui žr. `../subs_4x5.py`). Karuselė: iš reel'o, kaip `content/carousels/ID.json` (laukai: kicker, lines, tag, image, shade, position; eilutė su `*` pradžioje rodoma kursyvu). Žmogus gali ją pakoreguoti per `python3 marketer.py serve`. Story: tikros nuotraukos.
    Laiškas: `emails/<kampanija>/NN-pavadinimas.md` su laukais subject, preview, send, link.
    Pagaminus vienetą pažymėk `needs_ok`.
 5. **Patvirtinimas.** Niekada nesuplanuok ir neskelbk be aiškaus žmogaus „taip". Tik tada
