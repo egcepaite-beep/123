@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Solo Marketer</title>
+<meta name="description" content="Animated hero section template for mysolomarketer.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MY SOLO MARKETER — hero template
+   Editorial / print look: paper, ink, one spot colour, hand-drawn marks.
+   Change the brand by editing these tokens.
+   ============================================================ */
+:root {
+  --paper:  #F2ECE1;   /* background */
+  --ink:    #161513;   /* text */
+  --soft:   #6B655B;   /* secondary text */
+  --spot:   #E4402B;   /* the ONE accent colour */
+  --marker: #F5D547;   /* highlighter / sticky note */
+  --rule:   rgba(22,21,19,.16);
+  --display: "Archivo", "Arial Narrow", sans-serif;
+  --serif:   "Instrument Serif", Georgia, serif;
+  --hand:    "Caveat", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper:#151412; --ink:#F2ECE1; --soft:#A39C90; --rule:rgba(242,236,225,.16); }
+}
+:root[data-theme="dark"] { --paper:#151412; --ink:#F2ECE1; --soft:#A39C90; --rule:rgba(242,236,225,.16); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--paper); color: var(--ink); font-family: var(--display); font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+
+/* Film grain — makes flat colour feel printed, not rendered */
+.grain {
+  position: absolute; inset: -50%; z-index: 5; pointer-events: none; opacity: .09; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(4) infinite;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .grain { mix-blend-mode: screen; opacity: .06; } }
+@keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-1%)} }
+
+/* ---------- Nav ---------- */
+.nav {
+  width: 100%; max-width: 1280px; margin: 0 auto; padding: 22px 32px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.brand { font-weight: 800; font-size: 19px; letter-spacing: -.02em; display: flex; align-items: center; gap: 6px; }
+.brand .star { color: var(--spot); display: inline-block; animation: spin 9s linear infinite; font-size: 22px; line-height: 1; }
+.links { display: flex; gap: 30px; font-size: 15px; font-weight: 500; }
+.links a { position: relative; }
+.links a::after { content:""; position:absolute; left:0; right:0; bottom:-3px; height:2px; background:var(--spot); transform:scaleX(0); transform-origin:right; transition:transform .35s; }
+.links a:hover::after { transform:scaleX(1); transform-origin:left; }
+.talk { font-weight: 700; font-size: 15px; border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+.talk:hover { color: var(--spot); border-color: var(--spot); }
+
+/* ---------- Layout ---------- */
+.wrap {
+  flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 48px 32px 40px;
+  display: grid; grid-template-columns: 1.35fr .65fr; gap: 56px; align-items: center;
+}
+.wrap > * { min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+.meta b { color: var(--ink); font-weight: 700; }
+.meta .live::before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--spot); margin-right:8px; vertical-align:1px; animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+
+/* ---------- Headline ---------- */
+h1 {
+  margin: 26px 0 28px;
+  font-weight: 850; font-stretch: 72%;
+  font-size: clamp(40px, 6vw, 96px); line-height: .92; letter-spacing: -.02em; text-transform: uppercase;
+}
+h1 .ln { display: block; white-space: nowrap; }
+h1 .ln > span { display: inline-block; opacity: 0; transform: translateY(40%) skewY(4deg); animation: rise .9s cubic-bezier(.16,.84,.24,1) forwards; animation-delay: var(--d); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; font-stretch: 100%; letter-spacing: -.01em; font-size: 1.08em; }
+
+/* Hand-drawn marks — each path draws itself via pathLength=1 */
+.mark { position: relative; display: inline-block; }
+.mark svg { position: absolute; pointer-events: none; overflow: visible; }
+.mark path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--t, .8s) cubic-bezier(.65,0,.35,1) forwards; animation-delay: var(--d); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.circled svg { inset: -22% -18% -12% -16%; width: 134%; height: 134%; }
+.circled path { stroke: var(--spot); stroke-width: 3.2; }
+
+.struck { transition: color .6s 2.3s; }
+.struck.done { color: var(--soft); }
+.struck svg { left: -3%; width: 106%; top: 34%; height: 40%; }
+.struck path { stroke: var(--spot); stroke-width: 7; }
+
+/* ---------- Lede + CTA ---------- */
+.lede { font-family: var(--serif); font-size: clamp(21px, 2vw, 27px); line-height: 1.32; max-width: 30em; }
+.lede .hl { background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 85% / 0% 42%; animation: hl .9s 2.6s cubic-bezier(.65,0,.35,1) forwards; padding: 0 2px; color: inherit; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lede .hl { color: #161513; background-size: 0% 100%; } }
+@keyframes hl { to { background-size: 100% 42%; } }
+@media (prefers-color-scheme: dark) { @keyframes hl { to { background-size: 100% 100%; } } }
+
+.actions { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 36px; }
+.btn {
+  position: relative; display: inline-flex; align-items: center; gap: 14px;
+  background: var(--ink); color: var(--paper); font-weight: 700; font-size: 17px; letter-spacing: .01em;
+  padding: 20px 30px; border-radius: 0; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+  box-shadow: 5px 5px 0 var(--spot);
+}
+.btn:hover { box-shadow: 9px 9px 0 var(--spot); }
+.btn:active { box-shadow: 0 0 0 var(--spot); transform: translate(5px,5px) !important; }
+.btn .arr { display: inline-block; transition: transform .25s; }
+.btn:hover .arr { transform: translateX(5px) rotate(-8deg); }
+.second { font-weight: 600; font-size: 16px; display: inline-flex; gap: 8px; align-items: center; }
+.second span { display: inline-block; transition: transform .25s; }
+.second:hover span { transform: translateY(4px); }
+
+.note { position: absolute; left: 100%; top: -54px; margin-left: 22px; font-family: var(--hand); font-size: 24px; color: var(--spot); white-space: nowrap; transform: rotate(-6deg); opacity: 0; animation: appear .5s 3.2s forwards; }
+.note svg { position: absolute; right: 100%; top: 20px; width: 70px; height: 50px; overflow: visible; }
+.note path { fill: none; stroke: var(--spot); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .7s 3.4s ease-out forwards; }
+@keyframes appear { to { opacity: 1; } }
+
+/* ---------- Portrait column ---------- */
+.side { position: relative; justify-self: center; width: min(100%, 360px); }
+.photo {
+  position: relative; aspect-ratio: 4/5; background: #fff; padding: 12px 12px 54px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 18px 40px -18px rgba(0,0,0,.45);
+  transform: rotate(-3deg); opacity: 0; animation: drop 1s .5s cubic-bezier(.2,.9,.25,1.15) forwards;
+}
+@keyframes drop { from { opacity: 0; transform: rotate(-12deg) translateY(-40px) scale(1.05); } to { opacity: 1; transform: rotate(-3deg); } }
+.photo .img {
+  width: 100%; height: 100%; position: relative; overflow: hidden;
+  /* Placeholder: halftone dots. Replace with your real photo (see <img> below). */
+  background: radial-gradient(circle, #d6cfc2 1.4px, transparent 1.6px) 0 0 / 9px 9px, #ebe5da;
+  display: grid; place-items: center;
+}
+.photo .img span { font-family: var(--hand); font-size: 26px; color: #8b8478; text-align: center; line-height: 1.1; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.15) contrast(1.05); }
+.photo figcaption { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-family: var(--hand); font-size: 26px; color: #161513; }
+.tape { position: absolute; width: 96px; height: 28px; background: rgba(245,213,71,.65); top: -12px; left: 50%; transform: translateX(-50%) rotate(-4deg); mix-blend-mode: multiply; }
+
+/* Rotating stamp */
+.stamp { position: absolute; width: 132px; height: 132px; right: -42px; top: -40px; opacity: 0; animation: stampIn .45s 1.6s cubic-bezier(.2,.9,.3,1.4) forwards; }
+.stamp svg { width: 100%; height: 100%; animation: spin 22s linear infinite; }
+.stamp text { font-family: var(--display); font-weight: 800; font-size: 10px; letter-spacing: .14em; fill: var(--spot); text-transform: uppercase; }
+.stamp .core { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 34px; color: var(--spot); }
+@keyframes stampIn { from { opacity: 0; transform: scale(1.8) rotate(-20deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Sticky note */
+.sticky {
+  position: absolute; left: -64px; bottom: -34px; width: 210px; padding: 16px 18px 18px;
+  background: var(--marker); color: #161513; font-family: var(--hand); font-size: 21px; line-height: 1.15;
+  transform: rotate(5deg); box-shadow: 0 14px 22px -14px rgba(0,0,0,.5);
+  opacity: 0; animation: slap .5s 2s cubic-bezier(.2,.9,.3,1.3) forwards;
+}
+.sticky small { display: block; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.sticky .cur { display: inline-block; width: 2px; height: .9em; background: #161513; vertical-align: -1px; animation: blink 1s steps(1) infinite; }
+@keyframes slap { from { opacity: 0; transform: rotate(18deg) translate(30px, 40px) scale(1.15); } to { opacity: 1; transform: rotate(5deg); } }
+
+/* ---------- Ticker ---------- */
+.ticker { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow: hidden; padding: 14px 0; }
+.track { display: flex; width: max-content; animation: tick 34s linear infinite; }
+.track span { font-weight: 850; font-stretch: 72%; font-size: clamp(28px, 3.4vw, 46px); text-transform: uppercase; padding-right: 32px; white-space: nowrap; display: inline-flex; align-items: center; gap: 32px; }
+.track span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.track span::after { content: "✺"; color: var(--spot); -webkit-text-stroke: 0; font-size: .6em; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .wrap { grid-template-columns: 1fr; gap: 72px; padding-top: 32px; }
+  .side { width: min(78%, 320px); margin-bottom: 40px; }
+  .links { display: none; }
+}
+@media (max-width: 560px) {
+  .nav { padding: 16px; }
+  .wrap { padding: 24px 16px 32px; }
+  .meta { font-size: 11px; }
+  h1 { font-size: min(10.6vw, 64px); }
+  .note { position: static; display: block; margin: 6px 0 0 4px; transform: rotate(-3deg); }
+  .note svg { display: none; }
+  .btn { width: 100%; justify-content: center; }
+  .stamp { width: 104px; height: 104px; right: -30px; top: -34px; }
+  .stamp .core { font-size: 26px; }
+  .sticky { left: -28px; width: 180px; font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; transition-delay: 0s !important; }
+  .track { animation: none; }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a href="/" class="brand"><span class="star" aria-hidden="true">✺</span>mysolomarketer</a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+    </div>
+    <a href="#contact" class="talk">Let’s talk →</a>
+  </nav>
+
+  <div class="wrap">
+    <div>
+      <!-- Swap these facts for real ones: they make it feel like a person, not a product -->
+      <div class="meta">
+        <span><b>One marketer.</b> No account managers.</span>
+        <span class="live">Booking for January</span>
+      </div>
+
+      <h1 aria-label="Marketing that sounds like you, not like everyone else.">
+        <span class="ln" aria-hidden="true"><span style="--d:.15s">Marketing that</span></span>
+        <span class="ln" aria-hidden="true"><span style="--d:.27s">sounds like
+          <span class="mark circled"><em>you</em>
+            <svg viewBox="0 0 100 60" preserveAspectRatio="none"><path pathLength="1" style="--d:1.25s;--t:.9s" d="M62,8 C40,2 8,10 6,30 C4,50 40,58 66,54 C92,50 98,30 90,16 C82,4 56,2 38,8"/></svg>
+          </span>,</span></span>
+        <span class="ln" aria-hidden="true"><span style="--d:.39s">not like</span></span>
+        <span class="ln" aria-hidden="true"><span style="--d:.51s"><span class="mark struck" id="struck">everyone else.
+            <svg viewBox="0 0 100 20" preserveAspectRatio="none"><path pathLength="1" style="--d:1.9s;--t:.55s" d="M1,12 C18,7 32,15 50,10 S82,6 99,9"/></svg>
+          </span></span></span>
+      </h1>
+
+      <p class="lede">
+        I’m <strong>[Your Name]</strong> — the whole team, start to finish. I learn how your business actually works, then build
+        <span class="hl">the content, emails and campaigns that bring in customers.</span> No templates, no junior hand-offs.
+      </p>
+
+      <div class="actions">
+        <span style="position:relative">
+          <a href="#contact" class="btn" id="magnet">Book a 20-min chat <span class="arr">→</span></a>
+          <span class="note">no sales pitch, promise
+            <svg viewBox="0 0 70 50"><path pathLength="1" d="M66,6 C46,4 22,12 10,38 M10,38 L4,24 M10,38 L22,32"/></svg>
+          </span>
+        </span>
+        <a href="#work" class="second">See what I’ve made <span>↓</span></a>
+      </div>
+    </div>
+
+    <aside class="side" aria-label="About me">
+      <figure class="photo">
+        <div class="tape" aria-hidden="true"></div>
+        <div class="img">
+          <span>your photo<br>goes here</span>
+          <!-- Put a real, un-retouched photo of yourself next to this file as photo.jpg -->
+          <img src="photo.jpg" alt="[Your Name], the solo marketer" onerror="this.remove()">
+        </div>
+        <figcaption>hi, that’s me :)</figcaption>
+      </figure>
+
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 132 132">
+          <defs><path id="c" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs>
+          <circle cx="66" cy="66" r="64" fill="none" stroke="var(--spot)" stroke-width="1.5"/>
+          <text><textPath href="#c" textLength="318" lengthAdjust="spacingAndGlyphs">one human · zero fluff · one human · zero fluff ·</textPath></text>
+        </svg>
+        <div class="core">1</div>
+      </div>
+
+      <div class="sticky">
+        <small>Right now I’m</small>
+        <span id="now"></span><span class="cur"></span>
+      </div>
+    </aside>
+  </div>
+
+  <div class="ticker" aria-label="Services">
+    <div class="track">
+      <span>Brand voice</span><span>Social</span><span>Email</span><span>SEO</span><span>Content</span><span>Launches</span>
+      <span aria-hidden="true">Brand voice</span><span aria-hidden="true">Social</span><span aria-hidden="true">Email</span><span aria-hidden="true">SEO</span><span aria-hidden="true">Content</span><span aria-hidden="true">Launches</span>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Fade the struck-through words once the line is drawn
+  document.getElementById('struck').classList.add('done');
+
+  // "Right now I'm…" sticky note — edit these to real things you're working on
+  const now = [
+    'writing a launch email for a bakery',
+    'fixing someone’s Google listing',
+    'planning January’s content',
+    'drinking too much coffee'
+  ];
+  const el = document.getElementById('now');
+  if (reduce) { el.textContent = now[0]; }
+  else {
+    let i = 0, c = 0, back = false;
+    const step = () => {
+      const s = now[i];
+      el.textContent = s.slice(0, c);
+      if (!back && c < s.length) { c++; return setTimeout(step, 40 + Math.random() * 60); } // uneven, human typing
+      if (!back) { back = true; return setTimeout(step, 2200); }
+      if (c > 0) { c--; return setTimeout(step, 18); }
+      back = false; i = (i + 1) % now.length; setTimeout(step, 350);
+    };
+    setTimeout(step, 2500);
+  }
+
+  // Magnetic CTA
+  const btn = document.getElementById('magnet');
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      btn.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
+    });
+    btn.addEventListener('pointerleave', () => btn.style.transform = '');
+  }
+
+  // Ticker speeds up while scrolling
+  const track = document.querySelector('.track');
+  if (!reduce && track.getAnimations) {
+    const anim = track.getAnimations()[0];
+    let last = scrollY, t;
+    addEventListener('scroll', () => {
+      if (!anim) return;
+      anim.playbackRate = 1 + Math.min(Math.abs(scrollY - last) / 8, 5);
+      last = scrollY; clearTimeout(t);
+      t = setTimeout(() => anim.playbackRate = 1, 120);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
