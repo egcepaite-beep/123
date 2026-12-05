@@ -409,6 +409,16 @@ details.more .t{color:var(--muted);text-decoration:line-through}
 .deck .afc:nth-child(3){animation:afhover 3.2s ease-in-out infinite alternate}
 @keyframes afhover{from{transform:translateY(0)}to{transform:translateY(-5px)}}
 .aff.mini{padding:12px 18px}
+.afl{position:absolute;left:0;right:0;bottom:7%;text-align:center;font:600 11px/1 var(--fb);letter-spacing:.04em;color:#7A5C8E;opacity:.85}
+.afc.s2 .afl{color:#E9DDFB}
+.afc.big .afl{font-size:12px}
+.afday{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);z-index:2;font:700 12px var(--fb);white-space:nowrap;padding:5px 10px;border-radius:999px;background:var(--sun);color:var(--sunk)}
+.afstrip{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:6px;margin-top:14px;max-width:420px}
+.afstrip i,.afleg i{display:block;aspect-ratio:3/4;border-radius:4px;background:var(--g3)}
+.afstrip i.m,.afleg i.m{background:transparent;box-shadow:inset 0 0 0 1.5px var(--g2)}
+.afstrip i.f,.afleg i.f{background:var(--empty)}
+.afstrip i.td{background:var(--sun);box-shadow:0 0 0 2px color-mix(in srgb,var(--sun) 40%,transparent)}
+.afleg{margin-top:10px;justify-content:flex-start}.afleg .key:first-child{margin-left:0}.afleg i{width:10px;height:13px}
 .aff a{color:var(--g3);font-weight:650;text-underline-offset:3px}
 .afgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
 .afgrid figure{margin:0;display:grid;gap:4px}

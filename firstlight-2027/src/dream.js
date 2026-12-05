@@ -112,35 +112,40 @@ function wkMove(d){const L=walkStations(todayStr());if(!L.length)return;const c=
 function wkTick(s){UI.walkAt=null;if(s.type==="habit"){if(!s.done)toggleHabit(s.id);}else if(!s.done)markDone(s.id);}
 
 /* ---------- affirmation deck ---------- */
-function affPick(td){const used=new Set(Object.keys(D.aff.log).map(k=>D.aff.log[k]));let pool=AFFS.map((_,i)=>i).filter(i=>!used.has(i));if(!pool.length)pool=AFFS.map((_,i)=>i);
- const r=mulberry(dayNum(td)*31+7);return pool[Math.floor(r()*pool.length)];}
+function affPick(td){return affFor(td);}
+function affMonthInfo(td){const m=Number(td.slice(5,7))-1,dim=new Date(Number(td.slice(0,4)),m+1,0).getDate(),pre=td.slice(0,8);let n=0;
+ for(let d=1;d<=dim;d++)if(D.aff.log[pre+pad(d)]!=null)n++;return{m,dim,n,pre,name:AFF_DECKS[m][0],theme:AFF_DECKS[m][1]};}
 function affArt(i,k){const st=i%5,r=mulberry(i*97+13);let s=`<svg class="af-art" viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">`;
- const sp=(n,col,max,y0,y1)=>{let o="";for(let j=0;j<n;j++)o+=`<path d="${STAR4}" fill="${col}" transform="translate(${(r()*300).toFixed(0)} ${(y0+r()*(y1-y0)).toFixed(0)}) scale(${(.35+r()*max).toFixed(2)})"/>`;return o;};
+ // sparkles stay in the top and bottom bands so they never cross the text
+ const sp=(n,col,max)=>{let o="";for(let j=0;j<n;j++){const y=r()<.6?10+r()*48:182+r()*40;o+=`<path d="${STAR4}" fill="${col}" transform="translate(${(8+r()*284).toFixed(0)} ${y.toFixed(0)}) scale(${(.35+r()*max).toFixed(2)})"/>`;}return o;};
  if(st===0){const cs=["#EDC3D6","#D8CBF0","#F7E2C6","#FFFFFF","#E5B4CC"];s+=`<defs><filter id="afb${k}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="300" height="240" fill="#F8EEF2"/><g filter="url(#afb${k})" fill="none" stroke-linecap="round">`;
   for(let j=0;j<8;j++){const y=r()*240,a=r()*140-70;s+=`<path d="M-30 ${y.toFixed(0)}C80 ${(y+a).toFixed(0)} 170 ${(y-a).toFixed(0)} 330 ${(y+a*.4).toFixed(0)}" stroke="${cs[j%5]}" stroke-width="${(12+r()*30).toFixed(0)}" opacity=".85"/>`;}
   s+=`</g><g fill="none" stroke="#C9A26B" stroke-width="1.2" opacity=".55"><path d="M-10 ${(60+r()*40).toFixed(0)}C90 ${(20+r()*80).toFixed(0)} 200 ${(120+r()*60).toFixed(0)} 310 ${(70+r()*60).toFixed(0)}"/><path d="M-10 ${(170+r()*40).toFixed(0)}C100 ${(130+r()*60).toFixed(0)} 190 ${(200+r()*30).toFixed(0)} 310 ${(150+r()*50).toFixed(0)}"/></g>`;}
  else if(st===1){s+=`<defs><linearGradient id="afg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4D9F7"/><stop offset="1" stop-color="#FAD7E5"/></linearGradient></defs><rect width="300" height="240" fill="url(#afg${k})"/>`;
-  [[40,215,1.3],[150,230,1.6],[262,212,1.2],[70,30,.9],[240,22,1]].forEach(c=>{s+=grp(c[0],c[1],c[2],CLOUD,' fill="#F7C3D8" opacity=".85"');s+=grp(c[0]+14,c[1]+6,c[2]*.7,CLOUD,' fill="#FCE6EF"');});s+=sp(16,"#FFFFFF",1.1,40,200);}
+  [[40,215,1.3],[150,230,1.6],[262,212,1.2],[70,30,.9],[240,22,1]].forEach(c=>{s+=grp(c[0],c[1],c[2],CLOUD,' fill="#F7C3D8" opacity=".85"');s+=grp(c[0]+14,c[1]+6,c[2]*.7,CLOUD,' fill="#FCE6EF"');});s+=sp(16,"#FFFFFF",1.1);}
  else if(st===2){s+=`<defs><linearGradient id="afg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16184A"/><stop offset="1" stop-color="#4A3374"/></linearGradient></defs><rect width="300" height="240" fill="url(#afg${k})"/><g fill="#FFFFFF">`;
   for(let j=0;j<55;j++)s+=`<circle cx="${(r()*300).toFixed(0)}" cy="${(r()*240).toFixed(0)}" r="${(.5+r()*1.3).toFixed(1)}" opacity="${(.4+r()*.6).toFixed(2)}"/>`;
-  s+=`</g>`+grp(250,48,.75,MOON,' fill="#FFF1B8"')+sp(4,"#FFF1B8",.6,20,220)+grp(60,236,1.8,CLOUD,' fill="#6E5A9E" opacity=".55"')+grp(230,240,1.5,CLOUD,' fill="#6E5A9E" opacity=".45"');}
+  s+=`</g>`+grp(250,48,.75,MOON,' fill="#FFF1B8"')+sp(4,"#FFF1B8",.6)+grp(60,236,1.8,CLOUD,' fill="#6E5A9E" opacity=".55"')+grp(230,240,1.5,CLOUD,' fill="#6E5A9E" opacity=".45"');}
  else if(st===3){s+=`<defs><pattern id="afp${k}" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .5h4M.5 0v4" stroke="#D9CBB4" stroke-width=".6" opacity=".7"/></pattern></defs><rect width="300" height="240" fill="#F3ECE1"/><rect width="300" height="240" fill="url(#afp${k})"/>`+
   `<g fill="none" stroke="#D69A55" stroke-width="2" stroke-linecap="round"><circle cx="150" cy="40" r="12"/>`+[0,1,2,3,4,5,6,7].map(j=>{const a=j*Math.PI/4;return `<path d="M${(150+Math.cos(a)*18).toFixed(1)} ${(40+Math.sin(a)*18).toFixed(1)}L${(150+Math.cos(a)*25).toFixed(1)} ${(40+Math.sin(a)*25).toFixed(1)}"/>`;}).join("")+`</g><path d="M95 205q55-14 110 0" stroke="#D69A55" stroke-width="2" fill="none" stroke-linecap="round"/>`;}
  else{s+=`<defs><linearGradient id="afg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D6EA"/><stop offset="1" stop-color="#FFD9B8"/></linearGradient></defs><rect width="300" height="240" fill="url(#afg${k})"/>`+
-  `<circle cx="150" cy="240" r="70" fill="#FFF0C4" opacity=".95"/><polygon points="0,240 0,200 60,172 120,210 170,186 230,214 300,180 300,240" fill="#D9B8EA" opacity=".8"/><g stroke="#FFFFFF" stroke-width="1.5" opacity=".7"><path d="M20 226h70M210 230h70M110 236h80"/></g>`+sp(3,"#FFFFFF",.6,20,90);}
+  `<circle cx="150" cy="240" r="70" fill="#FFF0C4" opacity=".95"/><polygon points="0,240 0,200 60,172 120,210 170,186 230,214 300,180 300,240" fill="#D9B8EA" opacity=".8"/><g stroke="#FFFFFF" stroke-width="1.5" opacity=".7"><path d="M20 226h70M210 230h70M110 236h80"/></g>`+sp(3,"#FFFFFF",.6);}
  return s+`</svg>`;}
-function affFace(i,k,big){return `<div class="afc s${i%5}${big?" big":""}">${affArt(i,k)}<p class="aft">${esc(AFFS[i]||"")}</p></div>`;}
+function affFace(i,k,big){const m=affMonth(i);return `<div class="afc s${i%5}${big?" big":""}">${affArt(i,k)}<p class="aft">${esc(AFFS[i]||"")}</p><span class="afl">${esc(AFF_DECKS[m][0])} · ${i-AFF_OFF[m]+1}</span></div>`;}
 const AFBACK=`<svg viewBox="0 0 300 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="300" height="240" fill="#3A2E5C"/><rect x="10" y="10" width="280" height="220" rx="14" fill="none" stroke="#F7D046" stroke-width="1.5" stroke-dasharray="2 5" opacity=".8"/>`+
  grp(150,120,1.3,MOON,' fill="#F7D046"')+[[110,80],[196,82],[100,170],[200,160],[150,58]].map(p=>`<path d="${STAR4}" fill="#F4A7C0" transform="translate(${p[0]} ${p[1]}) scale(.7)"/>`).join("")+`</svg>`;
-function affCard(td){const a=D.aff,i=a.log[td];
- if(i!=null){const n=Object.keys(a.log).filter(k=>a.log[k]!=null&&k<=td).length,flip=UI.affFlip===td;if(flip)UI.affFlip=null;
-  return `<div class="card aff"><p class="lbl">${esc(t("af_lbl"))}</p><div class="afwrap${flip?" flip":""}">${affFace(i,"t",true)}</div><p class="note" style="margin:10px 0 0">${esc(t("af_n",n))} · <a href="#vision">${esc(t("af_see"))}</a></p></div>`;}
+function affCard(td){const a=D.aff,i=a.log[td],mi=affMonthInfo(td);
+ if(i!=null){const flip=UI.affFlip===td;if(flip)UI.affFlip=null;
+  return `<div class="card aff"><p class="lbl">${esc(t("af_lbl"))} · ${esc(t("af_deck",mi.name,mi.theme))}</p><div class="afwrap${flip?" flip":""}">${affFace(i,"t",true)}</div><p class="note" style="margin:10px 0 0">${esc(t("af_n",mi.n,mi.dim))} · <a href="#vision">${esc(t("af_see"))}</a></p></div>`;}
  if(a.skip[td])return `<div class="card aff mini"><p class="note" style="margin:0">${esc(t("af_skipped"))} <button type="button" class="btn link" data-act="affOpen">${esc(t("af_after"))}</button></p></div>`;
- return `<div class="card aff"><p class="lbl">${esc(t("af_lbl"))}</p><div class="afask"><div class="deck" role="img" aria-label="${esc(t("af_back"))}"><div class="afc back">${AFBACK}</div><div class="afc back">${AFBACK}</div><div class="afc back">${AFBACK}</div></div>`+
+ return `<div class="card aff"><p class="lbl">${esc(t("af_lbl"))} · ${esc(t("af_deck",mi.name,mi.theme))}</p><div class="afask"><div class="deck" role="img" aria-label="${esc(t("af_back"))}"><div class="afc back">${AFBACK}</div><div class="afc back">${AFBACK}</div><div class="afc back">${AFBACK}</div><span class="afday">${esc(t("af_day",Number(td.slice(8,10)),mi.dim))}</span></div>`+
   `<div><h2 class="ct">${esc(t("af_q"))}</h2><p class="sub">${esc(t("af_s"))}</p><div class="acts" style="margin-top:12px"><button type="button" class="btn pri" data-act="affOpen">${esc(t("af_yes"))}</button><button type="button" class="btn" data-act="affSkip">${esc(t("af_no"))}</button></div></div></div></div>`;}
-function affCollection(){const a=D.aff.log,keys=Object.keys(a).filter(k=>a[k]!=null&&k<=todayStr()).sort().reverse();
- return `<div class="card"><p class="lbl">${esc(t("af_lbl"))}</p><h2 class="ct">${esc(t("af_col_h"))}</h2>`+(keys.length?`<p class="sub">${esc(t("af_col_n",keys.length))}</p><div class="afgrid">`+
-  keys.slice(0,12).map((k,j)=>`<figure>${affFace(a[k],"c"+j,false)}<figcaption class="note">${esc(L_().dShort(parse(k)))}</figcaption></figure>`).join("")+`</div>`:`<p class="sub">${esc(t("af_col_e"))}</p>`)+`</div>`;}
+function affCollection(){const a=D.aff.log,td=todayStr(),mi=affMonthInfo(td),keys=Object.keys(a).filter(k=>a[k]!=null&&k<=td).sort().reverse();
+ let strip="";for(let d=1;d<=mi.dim;d++){const k=mi.pre+pad(d),o=a[k]!=null,c=o?"o":k===td?"td":k<td?"m":"f";
+  strip+=`<i class="${c}" title="${esc(L_().dShort(parse(k)))}${o?": "+esc(AFFS[a[k]]):""}"></i>`;}
+ return `<div class="card"><p class="lbl">${esc(t("af_lbl"))}</p><h2 class="ct">${esc(t("af_col_h"))}</h2><p class="sub">${esc(t("af_col_s",mi.name,mi.theme,mi.n,mi.dim))}</p>`+
+  `<div class="afstrip" style="grid-template-columns:repeat(${Math.ceil(mi.dim/2)},minmax(0,1fr))" role="img" aria-label="${esc(t("af_n",mi.n,mi.dim))}">${strip}</div><div class="legend afleg"><span class="key"><i class="o"></i>${esc(t("af_leg_o"))}</span><span class="key"><i class="m"></i>${esc(t("af_leg_m"))}</span><span class="key"><i class="f"></i>${esc(t("af_leg_f"))}</span></div>`+
+  (keys.length?`<div class="afgrid">`+keys.slice(0,12).map((k,j)=>`<figure>${affFace(a[k],"c"+j,false)}<figcaption class="note">${esc(L_().dShort(parse(k)))}</figcaption></figure>`).join("")+`</div>`:`<p class="sub">${esc(t("af_col_e"))}</p>`)+`</div>`;}
 
 /* ---------- vision board ---------- */
 function visionArt(cat,k){const c=VCATS[cat]||VCATS[0],m=c[2],night=m==="moon";

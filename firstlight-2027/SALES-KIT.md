@@ -71,7 +71,7 @@ Prieš nustatydama (-as) kainą peržiūrėk 5–10 artimiausių konkurentų toj
 1. `01-cover.png`: viršelis (pagrindinė nuotrauka)
 2. `02-today.png`: „Today“: svajonių kelias su keliautoja, šachmatų figūromis ir citrinomis
 3. `03-vision.png`: vizijų lenta, „My 2027 self“, afirmacijų kolekcija
-4. `04-affirmations.png`: atversta afirmacijų kortelė
+4. `04-affirmations.png`: atversta afirmacijų kortelė (kiekvieną mėnesį nauja 30–31 kortelių kaladė)
 5. `05-year.png`: „Year“: 365 taškai, statistika
 6. `06-phone.png`: telefone
 7. `07-themes.png`: „Dream“ šviesus ir tamsus + kitos temos
@@ -90,7 +90,7 @@ Interactive 2027 Vision Board & Goal Planner, Dreamy Pastel Digital Planner, Aff
 Firstlight 2027: a dreamy planner you walk through, one small step a day
 
 **Žymos (Etsy, 13 vnt.):**
-`2027 planner`, `vision board 2027`, `digital planner`, `goal planner`, `habit tracker`, `affirmation cards`, `interactive planner`, `pastel planner`, `manifestation`, `new year goals`, `dream life planner`, `self care planner`, `ikigai`
+`2027 planner`, `vision board 2027`, `digital planner`, `goal planner`, `habit tracker`, `affirmation cards`, `365 affirmations`, `pastel planner`, `manifestation`, `new year goals`, `dream life planner`, `self care planner`, `ikigai`
 
 **Aprašymas:**
 
@@ -110,7 +110,7 @@ HOW IT FEELS
 
 WHAT'S INSIDE
 • Today: your dream path with steps and habits, a timer that matches each step, a morning or evening thought, a one-line journal.
-• Affirmation cards: each day it asks "Open an affirmation card today?" Say yes and a card flips over, or say "not today". Every card you open goes into your collection.
+• 366 affirmation cards: a new themed deck every month (First Light in January, Open Heart in February … Open Door in December), with a different card for every day. Each day it asks "Open an affirmation card today?" Say yes and the card flips over, or say "not today". Collect the whole month.
 • Vision: "My 2027 self", a vision board of up to 10 "I am / I have" cards with your own photos or dreamy art, linked to your goals, plus "A day in my dream life".
 • Year: 365 dots that fill in as you show up, streaks, goal progress, important dates and a 2027 bingo card.
 • Goals: up to three goals with a why, an if-then plan, small timed steps and monthly milestones.
@@ -170,7 +170,7 @@ Your guide includes a link to install Firstlight as an app through the Claude de
 - **Šriftai**: Fraunces ir Hanken Grotesk (SIL Open Font License, leidžia komercinį naudojimą). Kraunami iš Google Fonts; be interneto naudojami sistemos šriftai.
 - **Pavyzdiniai duomenys** išgalvoti (tikslai, datos, laiškas, vizijų kortelės).
 - **Iliustracijos** (svajonių peizažas, keliautoja, figūros, citrinos, kortelių fonai, vizijų lentos piešiniai) nupieštos kodu specialiai šiam planuokliui: jokių svetimų paveikslėlių, jokių nuotraukų iš interneto. Keliautoja yra originalus personažas (ne Disney ar kitų studijų Alisa), skelbime nerašyk „Alice in Wonderland“ kaip prekės pavadinimo.
-- **Afirmacijos** (50) parašytos šiam planuokliui, ne nukopijuotos iš kitų produktų.
+- **Afirmacijos** (366: 12 mėnesių kaladžių po 29–31 kortelę, kiekvienai dienai skirtinga) parašytos šiam planuokliui, ne nukopijuotos iš kitų produktų.
 - **„Vision board“, „ikigai“** yra bendros sąvokos, jas naudoti galima; konkurentų tekstų ir dizaino nekopijuok.
 - **„Claude“** yra Anthropic prekės ženklas: skelbime minėk jį tik aprašomai („works with the Claude desktop app“), nenaudok jo logotipo ir nerašyk, kad produktą rekomenduoja Anthropic.
 - Tai ne teisinė konsultacija: jei abejoji, pasitark su teisininku.

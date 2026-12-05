@@ -48,7 +48,7 @@ function normalize(x){
  o.self=String(o.self||"").slice(0,300);o.story=String(o.story||"").slice(0,4000);
  const ik=Array.isArray(o.ikigai)?o.ikigai:[];o.ikigai=[0,1,2,3,4].map(i=>String(ik[i]||""));
  if(!o.aff||typeof o.aff!=="object")o.aff={};["log","skip"].forEach(k=>{if(!o.aff[k]||typeof o.aff[k]!=="object"||Array.isArray(o.aff[k]))o.aff[k]={};});
- Object.keys(o.aff.log).forEach(k=>{const i=Number(o.aff.log[k]);if(!(i>=0&&i<AFFS.length))delete o.aff.log[k];else o.aff.log[k]=i;});
+ Object.keys(o.aff.log).forEach(k=>{if(/^\d{4}-\d{2}-\d{2}$/.test(k))o.aff.log[k]=affFor(k);else delete o.aff.log[k];});
  if(["auto","light","dark"].indexOf(o.settings.theme)<0)o.settings.theme="auto";
  return o;}
 

@@ -23,7 +23,8 @@ Thank you for your purchase!
    - Steps take 5 minutes unless you say otherwise: add "- 10 min" to
      the end of a step, or click the minutes on the Goals page.
    - Each day you are asked "Open an affirmation card today?". Say yes
-     or "Not today". Cards you open collect on the Vision page.
+     or "Not today". Every month has its own deck with a different card
+     for each day; the cards you open collect on the Vision page.
    - Vision: write who you are becoming, make up to 10 vision cards with
      your own photos, and describe a day in your dream life. The planner
      needs no AI; if you use an AI chat, "Copy the prompt" gives you a

@@ -56,7 +56,7 @@ function head(cap,sub){return `<div style="position:absolute;left:0;right:0;top:
    <ul><li>A dreamy path you walk each day, like a little game</li><li>Affirmation cards you can choose to open</li><li>Vision board with your own photos</li><li>Goals, habits, 365-dot year, ikigai</li></ul>
    <p class="small">No account · no AI subscription needed · works offline</p></div>
    ${browser('desk-today.png','left:520px;top:90px;width:640px')}<div class="phone" style="left:940px;top:380px;width:230px"><img src="ph-today.png"></div>`,WASH),
-  '04-affirmations.png':page(head('An affirmation card, if you want one','Each day it asks: open a card today? Say yes, or “not today”. Cards you open collect on Vision.')+
+  '04-affirmations.png':page(head('366 affirmation cards, one for each day','A new themed deck every month. Each day it asks: open today’s card? Say yes, or “not today”.')+
    browser('desk-aff.png','left:120px;top:170px;width:960px'),WASH),
   '06-phone.png':page(head('On your phone, tablet or computer','The same planner adapts to any screen, and works offline.')+
    ['ph-today.png','ph-vision.png','ph-me.png'].map((f,i)=>`<div class="phone" style="left:${150+i*320}px;top:190px;width:262px"><img src="${f}"></div>`).join(''),WASH),
