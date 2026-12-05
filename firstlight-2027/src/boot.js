@@ -1,5 +1,5 @@
 /* ---------- router + render ---------- */
-const VIEWS=["today","year","goals","me"];
+const VIEWS=["today","vision","year","goals","me"];
 function curView(){const h=location.hash.slice(1);return VIEWS.indexOf(h)>=0?h:"today";}
 function go(v){try{history.replaceState(null,"","#"+v);}catch(e){}if(location.hash.slice(1)!==v)location.hash=v;UI.view=v;}
 let rq=false;
@@ -10,23 +10,23 @@ function renderNow(){ST=null;const ae=document.activeElement,fid=ae&&ae.id,sel=a
   if(UI.screen==="setup"){top.innerHTML="";main.innerHTML=vSetup();}else{const w=vWelcome();top.innerHTML=w.top;main.innerHTML=w.main;}}
  else{bar.hidden=false;UI.view=curView();
   $("#brand").innerHTML=esc(t("my"))+" <span>"+esc(Y())+"</span>";
-  const td=todayStr();$("#yearline").textContent=td<yStart()?t("yl_before",dayDiff(td,yStart()),Y()):td>yEnd()?t("yl_after",Y()):t("yl_during",dayDiff(yStart(),td)+1,yLen(),Math.round((dayDiff(yStart(),td)+1)/yLen()*100),Y());
+  const td=todayStr(),cur=stats().cur;$("#yearline").textContent=[td<yStart()?t("yl_before",dayDiff(td,yStart()),Y()):td>yEnd()?t("yl_after",Y()):t("yl_during",dayDiff(yStart(),td)+1,yLen(),Math.round((dayDiff(yStart(),td)+1)/yLen()*100),Y())].concat(cur>1?[t("yl_streak",cur)]:[],[t("yl_done",nOf(td))]).join(" · ");
   $("#tabs").innerHTML=VIEWS.map(v=>`<a class="tab" href="#${v}"${v===UI.view?' aria-current="page"':""}>${esc(t("tab_"+v))}</a>`).join("");
-  $("#tabs").setAttribute("aria-label",t("tab_today")+" · "+t("tab_year")+" · "+t("tab_goals")+" · "+t("tab_me"));
+  $("#tabs").setAttribute("aria-label",VIEWS.map(v=>t("tab_"+v)).join(" · "));
   $("#setbtn").setAttribute("aria-label",t("settings"));$("#setbtn").title=t("settings");
   let tb="";if(DEMO&&BUILD.demoOnly)tb+=`<div class="wrap" style="padding-top:12px"><div class="banner"><span>${esc(t("demo_only_b"))}</span>${BUILD.shop?`<a class="btn sm pri" href="${esc(BUILD.shop)}" target="_blank" rel="noopener">${esc(t("demo_buy"))}</a>`:""}</div></div>`;
   else if(DEMO)tb+=`<div class="wrap" style="padding-top:12px"><div class="banner"><span>${esc(t("demo_b"))}</span><button type="button" class="btn sm pri" data-act="exitDemo">${esc(loadData()?t("demo_back"):t("demo_go"))}</button></div></div>`;
   else if(!CAN_STORE)tb+=`<div class="wrap" style="padding-top:12px"><div class="banner"><span>${esc(t("nostore"))}</span><button type="button" class="btn sm" data-act="openSettings">${esc(t("settings"))}</button></div></div>`;
   top.innerHTML=tb;
-  main.innerHTML=`<section class="view" aria-label="${esc(t("tab_"+UI.view))}">`+(UI.view==="year"?vYear():UI.view==="goals"?vGoals():UI.view==="me"?vMe():vToday())+`</section>`;
+  main.innerHTML=`<section class="view" aria-label="${esc(t("tab_"+UI.view))}">`+(UI.view==="vision"?vVision():UI.view==="year"?vYear():UI.view==="goals"?vGoals():UI.view==="me"?vMe():vToday())+`</section>`;
   modal.innerHTML=UI.modal?vSettings():"";}
- drawFigs();paintTimer();placeDay();
+ drawFigs();paintTimer();placeDay();placeWalker();
  if(UI.focusDay){UI.focusDay=null;const bx=document.querySelector(".daybox");if(bx)bx.focus({preventScroll:true});}
  if(UI.focusDot){const dt=document.querySelector('.d[data-id="'+UI.focusDot+'"]');UI.focusDot=null;if(dt)dt.focus({preventScroll:true});}
  if(fid){const el=document.getElementById(fid);if(el&&el!==document.activeElement){el.focus({preventScroll:true});if(sel&&el.setSelectionRange){try{el.setSelectionRange(sel[0],sel[1]);}catch(e){}}}}}
 
 /* ---------- screens ---------- */
-function startDemo(){const keep=D?{palette:D.settings.palette,theme:D.settings.theme,weekStart:D.settings.weekStart}:{palette:"forest",theme:"auto",weekStart:1};
+function startDemo(){const keep=D?{palette:D.settings.palette,theme:D.settings.theme,weekStart:D.settings.weekStart,scene:D.settings.scene}:{palette:"dream",theme:"auto",weekStart:1,scene:"on"};
  const y=D?Y():defYear();persistNow();DEMO=true;DEMO_DATE=y+"-06-16";D=buildSample(y,keep);UI.screen="app";UI.selDay=null;UI.modal=false;applyLook();go("today");render();window.scrollTo(0,0);}
 function exitDemo(){if(BUILD.demoOnly)return;DEMO=false;DEMO_DATE=null;D=loadData();UI.modal=false;UI.selDay=null;if(D){UI.screen="app";go("today");}else UI.screen="setup";applyLook();render();window.scrollTo(0,0);}
 function finishSetup(){const y=clamp(Number(drafts["s-year"])||defYear(),2000,2100);D=defaults(y);D.settings.weekStart=drafts["s-week"]==="0"?0:1;
@@ -40,6 +40,7 @@ function setSetting(key,val){if(!D)return;const s=D.settings;
  if(key==="year"){const y=clamp(Math.round(Number(val))||s.year,2000,2100);s.year=y;if(DEMO)DEMO_DATE=y+"-06-16";}
  else if(key==="weekStart")s.weekStart=Number(val)===0?0:1;
  else if(key==="palette"||key==="theme")s[key]=val;
+ else if(key==="scene")s.scene=val==="off"?"off":"on";
  applyLook();commit();if(key==="palette")deskIcon();}
 function numParse(v){const x=Number(String(v).replace(/\s| /g,"").replace(",","."));return String(v).trim()!==""&&isFinite(x)?x:null;}
 
@@ -98,6 +99,7 @@ const ACT={
  bkYes:()=>{if(UI.pendingImport){delete drafts["bk-paste"];applyImport(UI.pendingImport);}}, bkNo:()=>{UI.pendingImport=null;render();},
  reset:()=>{if(BUILD.demoOnly)return;if(!UI.reset){UI.reset=1;render();return;}try{localStorage.removeItem(KEY);}catch(e){}DEMO=false;DEMO_DATE=null;D=null;UI.reset=0;UI.modal=false;UI.screen="welcome";stopTimer();applyLook();render();window.scrollTo(0,0);toast(t("reset_ok"));}
 };
+Object.assign(ACT,DREAM_ACT);
 function flushBingo(){let ch=false;for(let i=0;i<16;i++){const v=drafts["b-"+i];if(v!=null){D.bingo[i].text=v.trim().slice(0,60);delete drafts["b-"+i];ch=true;}}if(ch)persist();}
 function saveIdent(){let ch=false;[0,1,2].forEach(k=>{const v=drafts["id-"+k];if(v!=null){D.identity[k]=v.trim().slice(0,140);delete drafts["id-"+k];ch=true;}});if(ch)commit();}
 function saveLetter(){const v=drafts.letter;if(v==null)return;D.letter=v.slice(0,6000);D.letterSaved=todayStr();delete drafts.letter;commit();}
@@ -118,10 +120,12 @@ document.addEventListener("focusout",e=>{const ds=e.target.dataset||{};if(!D||UI
  if(e.target.id==="note"&&drafts.note!=null&&drafts.note.trim()!==(day(todayStr()).note||""))saveNote(true);
  if(ds.auto==="ident"&&e.relatedTarget&&e.relatedTarget.dataset&&e.relatedTarget.dataset.act==="ident")return;
  if(ds.auto==="ident")saveIdent();
+ if(ds.auto&&DREAM_AUTO[ds.auto]&&!(e.relatedTarget&&e.relatedTarget.dataset&&/^(storySave|ikSave)$/.test(e.relatedTarget.dataset.act||"")))DREAM_AUTO[ds.auto]();
  if(ds.auto==="letter"&&!(e.relatedTarget&&e.relatedTarget.dataset&&e.relatedTarget.dataset.act==="letter"))saveLetter();});
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&UI.modal){UI.modal=false;UI.pendingImport=null;render();return;}
  if(e.key==="Escape"&&UI.selDay){UI.focusDot=UI.selDay;UI.selDay=null;render();return;}
+ if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&e.target.closest&&e.target.closest(".walk-in")){e.preventDefault();wkMove(e.key==="ArrowLeft"?-1:1);return;}
  const en=e.target.dataset&&e.target.dataset.enter;if(e.key==="Enter"&&en&&e.target.tagName==="INPUT"){e.preventDefault();const p=en.split(":");const f=ACT[p[0]];if(f)f(p[1],e.target,e);}});
 $("#file").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>{const d=readBackup(String(r.result||""));if(!d){toast(t("bk_bad"));return;}if(UI.screen!=="app"||!D||DEMO&&!loadData())applyImport(d);else{UI.pendingImport=d;UI.modal=true;render();}};

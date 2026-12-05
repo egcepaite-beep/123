@@ -1,15 +1,15 @@
-# Dot by Dot 2027: pardavimo rinkinys
+# Firstlight 2027: pardavimo rinkinys
 
-Interaktyvus metų planuoklis anglų kalba, viename HTML faile. Pirkėjas jį atsidaro naršyklėje ir naudoja be paskyros, be prenumeratos ir be interneto. Tas pats planuoklis veikia ir Claude: iš tavo bendrinamos nuorodos pirkėjas gali jį įsidiegti kaip atskirą programėlę per Claude darbalaukio programą. Sukurtas pagal „Mano 2027“, bet be asmeninių duomenų, be AI trenerio ir be autorių teisių saugomų citatų.
+Svajingas, pastelinis interaktyvus metų planuoklis anglų kalba, viename HTML faile: kasdienis kelias kaip mažas žaidimas, afirmacijų kortelės, vizijų lenta su savo nuotraukomis, tikslai, įpročiai ir 365 taškų metai. Pirkėjas jį atsidaro naršyklėje ir naudoja be paskyros, be prenumeratos ir be interneto. Tas pats planuoklis veikia ir Claude: iš tavo bendrinamos nuorodos pirkėjas gali jį įsidiegti kaip atskirą programėlę per Claude darbalaukio programą. Sukurtas pagal „Mano 2027“, bet be asmeninių duomenų, be AI trenerio ir be autorių teisių saugomų citatų.
 
 ## 1. Kas paruošta
 
 | Failas | Kam |
 |---|---|
-| `dist/Dot-by-Dot-2027.zip` | **Tai ir parduodi.** Planuoklis + `START-HERE.txt` (instrukcija) + `LICENSE.txt` |
-| `dist/dot-by-dot-2027.html` | Tas pats planuoklis, be ZIP (savo bandymams) |
-| `dist/dot-by-dot-2027-demo.html` | Vieša demonstracija: tik pavyzdiniai duomenys, nėra kaip susikurti savo metų ar atkurti kopijos, mygtukas „Get your own copy“ |
-| `listing/01…07.png` | 7 skelbimo nuotraukos, 2400×1800 px (4:3) |
+| `dist/Firstlight-2027.zip` | **Tai ir parduodi.** Planuoklis + `START-HERE.txt` (instrukcija) + `LICENSE.txt` |
+| `dist/firstlight-2027.html` | Tas pats planuoklis, be ZIP (savo bandymams) |
+| `dist/firstlight-2027-demo.html` | Vieša demonstracija: tik pavyzdiniai duomenys, nėra kaip susikurti savo metų ar atkurti kopijos, mygtukas „Get your own copy“ |
+| `listing/01…10.png` | 10 skelbimo nuotraukų, 2400×1800 px (4:3) |
 | `buyer/` | Pirkėjo instrukcijos ir licencijos šaltiniai |
 | `build.sh` | Perkuria `dist/` iš `src/` |
 | `tools/` | Skelbimo nuotraukų ir ZIP kūrimo įrankiai |
@@ -24,7 +24,7 @@ Interaktyvus metų planuoklis anglų kalba, viename HTML faile. Pirkėjas jį at
 - [ ] **Parduotuvės nuoroda demonstracijoje.** Kai turėsi skelbimo nuorodą, perkursiu demonstraciją su `SHOP_URL`, ir joje atsiras mygtukas „Get your own copy“.
 - [ ] **Claude nuoroda (jei renkiesi 3 skyriaus B būdą).** Pasidalink pilna versija viešai ir atsiųsk man nuorodą: įrašysiu ją į pirkėjo instrukciją ZIP'e (`CLAUDE_URL`).
 - [ ] **Išbandyk kaip pirkėjas:** atsisiųsk ZIP, išarchyvuok, atidaryk Chrome → susikurk metus → Settings → „Download backup“ → „Start over“ → atkurk iš kopijos.
-- [ ] **Pavadinimas.** Paieškok Etsy ir Google „Dot by Dot planner“: jei yra panašus prekės ženklas, rinkis kitą pavadinimą.
+- [ ] **Pavadinimas.** „Firstlight“ yra darbinis pavadinimas: paieškok Etsy, Google ir EUIPO / USPTO prekių ženklų bazėse „Firstlight planner“. Jei yra panašus ženklas planuoklių ar programėlių srityje, rinkis kitą (pvz., „Pebble Year“ ar „Stepstone Year“): pakeisiu per kelias minutes.
 - [ ] **AI naudojimo atskleidimas.** Etsy ir kai kurios kitos platformos prašo nurodyti, jei produktas kurtas su AI pagalba. Pasitikrink galiojančias taisykles ir, jei reikia, pridėk sakinį aprašyme.
 - [ ] **Mokesčiai.** Etsy ir Gumroad paprastai patys surenka ES PVM už skaitmenines prekes, bet pasitikrink savo platformos taisykles. Parduodant per savo svetainę ES PVM (OSS) tenka tau. Lietuvoje pajamoms reikės individualios veiklos ar verslo liudijimo: geriausia pasitarti su buhalteriu ar VMI.
 
@@ -52,7 +52,7 @@ Ką svarbu žinoti apie B būdą:
 
 ## 4. Kur parduoti
 
-- **Etsy**: didžiausia skaitmeninių planuoklių rinka. Įkelk `Dot-by-Dot-2027.zip` kaip „Digital file“. 7 nuotraukos tinka tiesiai.
+- **Etsy**: didžiausia skaitmeninių planuoklių rinka. Įkelk `Firstlight-2027.zip` kaip „Digital file“. 10 nuotraukų tinka tiesiai (Etsy leidžia iki 10).
 - **Gumroad / Payhip / Lemon Squeezy**: paprasčiau, mažesni mokesčiai, gali įdėti demonstracijos nuorodą.
 - **Savo socialiniuose tinkluose**: Payhip ar Gumroad nuoroda + demonstracijos nuoroda.
 
@@ -60,64 +60,75 @@ Ką svarbu žinoti apie B būdą:
 
 ## 5. Kaina (orientacinė)
 
-Skaitmeniniai planuokliai (PDF, Notion, Google Sheets) dažniausiai kainuoja apie 5–20 €. Interaktyvus, veikiantis be prenumeratos planuoklis su grafikais yra aukštesnio lygio, todėl:
-- **Starto kaina: 9 €** (pirmos 2–4 savaitės, kad atsirastų pirmi atsiliepimai)
-- **Įprasta kaina: 14 €**
+Skaitmeniniai planuokliai (PDF, Notion, Google Sheets) dažniausiai kainuoja apie 5–20 €. Interaktyvus, veikiantis be prenumeratos planuoklis su žaidimo elementu, vizijų lenta ir afirmacijų kortelėmis yra aukštesnio lygio nei PDF ar „vision board“ šablonas, todėl:
+- **Starto kaina: 12 €** (pirmos 2–4 savaitės, kad atsirastų pirmi atsiliepimai)
+- **Įprasta kaina: 19 €**
 
 Prieš nustatydama (-as) kainą peržiūrėk 5–10 artimiausių konkurentų toje pačioje platformoje.
 
 ## 6. Skelbimo nuotraukų tvarka
 
 1. `01-cover.png`: viršelis (pagrindinė nuotrauka)
-2. `02-today.png`: „Today“: 5 min. žingsnis su laikmačiu
-3. `03-year.png`: „Year“: 365 taškai, KPI
-4. `04-goals.png`: tikslai ir gairės
-5. `05-me.png`: gyvenimo ratas, „I am someone who…“
+2. `02-today.png`: „Today“: svajonių kelias su keliautoja, šachmatų figūromis ir citrinomis
+3. `03-vision.png`: vizijų lenta, „My 2027 self“, afirmacijų kolekcija
+4. `04-affirmations.png`: atversta afirmacijų kortelė
+5. `05-year.png`: „Year“: 365 taškai, statistika
 6. `06-phone.png`: telefone
-7. `07-themes.png`: 4 spalvų temos, tamsus režimas
+7. `07-themes.png`: „Dream“ šviesus ir tamsus + kitos temos
+8. `08-goals.png`: tikslai ir žingsniai su minutėmis
+9. `09-me.png`: gyvenimo ratas, ikigai, laiškas
+10. `10-night.png`: vizijų lenta naktiniu režimu
 
-Idėja vaizdo įrašui (Etsy leidžia 5–15 s): ekrano įrašas, kaip paspaudi „Done“ ir „Year“ puslapyje nusidažo taškas.
+Idėja vaizdo įrašui (Etsy leidžia 5–15 s): ekrano įrašas, kaip paspaudi figūrą, keliautoja nueina iki jos, pažymi, ir galiausiai atsidaro durys laiptų viršuje.
 
 ## 7. Skelbimo tekstas (Etsy / Gumroad)
 
 **Pavadinimas (Etsy, iki 140 ženklų):**
-Interactive 2027 Goal & Habit Planner, Digital Year Dashboard, Daily 5-Minute Steps, Habit Tracker, Works Offline in Your Browser
+Interactive 2027 Vision Board & Goal Planner, Dreamy Pastel Digital Planner, Affirmation Cards, Habit Tracker, No Subscription
 
 **Pavadinimas (Gumroad / Payhip):**
-Dot by Dot 2027: the interactive year planner in one file
+Firstlight 2027: a dreamy planner you walk through, one small step a day
 
 **Žymos (Etsy, 13 vnt.):**
-`2027 planner`, `digital planner`, `goal planner`, `habit tracker`, `interactive planner`, `year planner`, `goal setting`, `new year goals`, `daily planner`, `productivity planner`, `self improvement`, `offline planner`, `life planner`
+`2027 planner`, `vision board 2027`, `digital planner`, `goal planner`, `habit tracker`, `affirmation cards`, `interactive planner`, `pastel planner`, `manifestation`, `new year goals`, `dream life planner`, `self care planner`, `ikigai`
 
 **Aprašymas:**
 
 ```
-One small step a day. A whole year of dots.
+Walk into 2027, one small step at a time.
 
-Dot by Dot 2027 is an interactive year planner that runs in your web browser. Pick up to three goals, break them into 5-minute steps and watch your year fill in, one dot per day.
+Imagine opening your planner and stepping into a soft pastel dreamscape: pink salt flats, a crescent moon, a goldfish floating by, and a little wanderer on a checkered path. Every small step you planned for today is a piece on that path. Tick them off one by one and she walks to the top of the white stairs, where a door opens. That's your day, done.
+
+Firstlight 2027 is an interactive planner, vision board and habit tracker that runs in your web browser. No AI subscription needed, no account, no app store.
 
 Try the live demo: [your demo link]
 
+HOW IT FEELS
+• Calm, not pushy. Steps are small (5 to 30 minutes) and a missed day never piles up.
+• Playful. Your day is a little walk, not a to-do list.
+• Yours. Your photos, your words, your pace.
+
 WHAT'S INSIDE
-• Today: one 5-minute step with a built-in timer, daily habits, a morning or evening thought and a one-line journal.
-• Year: 365 dots that fill in as you show up, streaks, goal progress, a 30-day habit chart, important dates and a 2027 bingo card.
-• Numbers: track savings, kilometres or books with a monthly chart against your target path.
-• Goals: up to three goals, each with a "why" and an if–then plan, repeating steps and monthly milestones.
-• Me: a life wheel (now vs. end of year), "I am someone who…" sentences, weekly reviews and a letter from December 31.
+• Today: your dream path with steps and habits, a timer that matches each step, a morning or evening thought, a one-line journal.
+• Affirmation cards: each day it asks "Open an affirmation card today?" Say yes and a card flips over, or say "not today". Every card you open goes into your collection.
+• Vision: "My 2027 self", a vision board of up to 10 "I am / I have" cards with your own photos or dreamy art, linked to your goals, plus "A day in my dream life".
+• Year: 365 dots that fill in as you show up, streaks, goal progress, important dates and a 2027 bingo card.
+• Goals: up to three goals with a why, an if-then plan, small timed steps and monthly milestones.
+• Me: a life wheel, an ikigai map, "I am someone who…" sentences, weekly reviews and a letter from December 31.
+• Optional: one button copies a ready-made prompt you can paste into any AI chat you already use (free ones work) to turn your vision into a 12-week plan. The planner itself needs no AI.
 
 MADE FOR REAL LIFE
-• Missed a day? No backlog. One step tomorrow is enough.
-• Built on well-known habit research (if–then plans, fresh starts, small wins), explained inside with sources.
-• 4 colour themes, light and dark mode.
+• Built on well-known habit research (if-then plans, fresh starts, small wins), explained inside with sources.
+• Dream look in light and dark (starry night mode), plus 4 calm colour themes. The walking scene can be switched off.
 
 PRIVATE BY DESIGN
 • No account, no subscription, no ads.
-• Your plans stay in your browser on your device. Nothing is uploaded.
-• One-click backup file that you can restore on any computer.
+• Your plans and photos stay in your browser on your device. Nothing is uploaded.
+• One-click backup file you can restore on any computer.
 
 WHAT YOU GET
 A ZIP file with:
-• Dot-by-Dot-2027.html: the planner (one file)
+• Firstlight-2027.html: the planner (one file)
 • START-HERE.txt: a short guide
 • LICENSE.txt: personal-use licence
 
@@ -137,14 +148,17 @@ PLEASE NOTE
 
 ```
 BONUS: USE IT AS A DESKTOP APP
-Your guide includes a link to install Dot by Dot as an app through the Claude desktop app (Mac, Windows or Linux). A free Claude account is enough. Claude's "Install as app" is a beta feature and needs an internet connection.
+Your guide includes a link to install Firstlight as an app through the Claude desktop app (Mac, Windows or Linux). A free Claude account is enough. Claude's "Install as app" is a beta feature and needs an internet connection.
 ```
 
 ## 8. Dažni pirkėjų klausimai (galima įdėti į skelbimą)
 
 - **Ar man reikia Claude?** Ne. Failas veikia bet kurioje naršyklėje. Claude reikia tik tam, kas nori programėlės (B būdas).
 - **Ar veikia iPhone / Android?** Geriausiai kompiuteryje. Telefone vietinį failą atidaryti nepatogu; jei siūlai patalpintą versiją, nurodyk tai čia.
-- **Ar mano duomenys privatūs?** Taip. Viskas lieka įrenginyje, niekas nesiunčiama, ir pardavėjas jų nemato.
+- **Ar mano duomenys privatūs?** Taip. Viskas lieka įrenginyje (ir nuotraukos), niekas nesiunčiama, ir pardavėjas jų nemato.
+- **Ar reikia ChatGPT ar kito AI?** Ne. Planuoklis veikia be jokio AI. Mygtukas „Copy the prompt“ tik nukopijuoja tekstą, jei pirkėjas pats nori jį įklijuoti į savo AI pokalbį.
+- **Kiek nuotraukų galiu įkelti?** Iki 10 vizijų kortelių. Nuotraukos automatiškai sumažinamos, kad tilptų naršyklėje.
+- **Ar galima išjungti žaidimo sceną?** Taip: Settings → Look → „Dream walk on Today“ → Hide.
 - **Ar galiu naudoti keliuose kompiuteriuose?** Taip: atsisiųsk atsarginę kopiją ir atkurk ją kitame kompiuteryje. Automatinio sinchronizavimo nėra.
 - **Ar tiks 2028 metams?** Taip: nustatymuose galima pakeisti metus (2000–2100).
 - **Ką daryti, jei išvaliau naršyklę?** Atkurti iš atsarginės kopijos. Be kopijos duomenų atgauti nepavyks, todėl kopija būtina.
@@ -154,13 +168,16 @@ Your guide includes a link to install Dot by Dot as an app through the Claude de
 - **Citatos**: tik viešosios nuosavybės autoriai (Lao Dzė, Markas Aurelijus, Seneka, Epiktetas, W. James, A. Bennett, H. D. Thoreau, B. Franklin, R. W. Emerson, S. Johnson). Vertimai į anglų kalbą parengti šiam planuokliui.
 - **Tyrimų aprašymai** perpasakoti savais žodžiais, su šaltiniais (Gollwitzer & Sheeran 2006, Fogg 2019, Dai, Milkman & Riis 2014, Lally ir kt. 2010, Amabile & Kramer 2011, Clear 2018, Hershfield 2011, Scullin ir kt. 2018).
 - **Šriftai**: Fraunces ir Hanken Grotesk (SIL Open Font License, leidžia komercinį naudojimą). Kraunami iš Google Fonts; be interneto naudojami sistemos šriftai.
-- **Pavyzdiniai duomenys** išgalvoti (tikslai, datos, laiškas).
+- **Pavyzdiniai duomenys** išgalvoti (tikslai, datos, laiškas, vizijų kortelės).
+- **Iliustracijos** (svajonių peizažas, keliautoja, figūros, citrinos, kortelių fonai, vizijų lentos piešiniai) nupieštos kodu specialiai šiam planuokliui: jokių svetimų paveikslėlių, jokių nuotraukų iš interneto. Keliautoja yra originalus personažas (ne Disney ar kitų studijų Alisa), skelbime nerašyk „Alice in Wonderland“ kaip prekės pavadinimo.
+- **Afirmacijos** (50) parašytos šiam planuokliui, ne nukopijuotos iš kitų produktų.
+- **„Vision board“, „ikigai“** yra bendros sąvokos, jas naudoti galima; konkurentų tekstų ir dizaino nekopijuok.
 - **„Claude“** yra Anthropic prekės ženklas: skelbime minėk jį tik aprašomai („works with the Claude desktop app“), nenaudok jo logotipo ir nerašyk, kad produktą rekomenduoja Anthropic.
 - Tai ne teisinė konsultacija: jei abejoji, pasitark su teisininku.
 
 ## 10. Kaip atnaujinti
 
-- Kodas yra `src/`, visi programėlės tekstai yra `src/i18n.js`. Po pakeitimų paleisk `./build.sh`: perkuriami abu HTML ir ZIP (su `SHOP_NAME`, `SHOP_URL` ir `CLAUDE_URL`, jei juos naudoji).
+- Kodas yra `src/` (svajonių scena, kortelės ir vizijų lenta: `src/dream.js`), visi programėlės tekstai yra `src/i18n.js`, afirmacijos ir vizijų sritys: `src/content.js`. Po pakeitimų paleisk `./build.sh`: perkuriami abu HTML ir ZIP (su `SHOP_NAME`, `SHOP_URL` ir `CLAUDE_URL`, jei juos naudoji).
 - Naujos nuotraukos: `node tools/listing-images.js` (reikia Playwright su Chromium).
 - Atnaujinus kodą, iš naujo paskelbk ir Claude artefaktą: B būdo pirkėjai gaus atnaujinimą automatiškai.
 - **2028 m. leidimas:** pakeisk `2027` į `2028` `src/head.html` `<title>` eilutėje, ZIP ir failų pavadinimuose (`build.sh`, `tools/make_zip.py`) ir skelbimo tekstuose. Programėlė pati nuo spalio pasiūlo kitus metus.

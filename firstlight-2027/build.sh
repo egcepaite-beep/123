@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Builds Dot by Dot 2027 from src/ into dist/:
-#   dist/dot-by-dot-2027.html       the product (full planner)
-#   dist/dot-by-dot-2027-demo.html  public demo: sample data only, "Get your own copy" button
-#   dist/Dot-by-Dot-2027.zip        what the buyer downloads (planner + START-HERE + LICENSE)
+# Builds Firstlight 2027 from src/ into dist/:
+#   dist/firstlight-2027.html       the product (full planner)
+#   dist/firstlight-2027-demo.html  public demo: sample data only, "Get your own copy" button
+#   dist/Firstlight-2027.zip        what the buyer downloads (planner + START-HERE + LICENSE)
 # Optional settings:
 #   SHOP_URL="https://..."     link for the demo's "Get your own copy" button (hidden when empty)
 #   SHOP_NAME="My Shop"        shop name written into LICENSE.txt in the ZIP
@@ -18,7 +18,7 @@ build() { # $1 = output file, $2 = demo-only (true/false), $3 = shop url
   {
     cat src/head.html
     printf '<script id="app">\n(function(){"use strict";\nconst BUILD={demoOnly:%s,shop:%s};\n' "$2" "$shop"
-    for f in i18n content core views-a views-b boot; do cat "src/$f.js"; printf '\n'; done
+    for f in i18n content core views-a views-b dream boot; do cat "src/$f.js"; printf '\n'; done
     printf '})();\n</script>\n'
     cat src/tail.html
   } > "$1"
@@ -30,7 +30,7 @@ try{new Function(m[1]);}catch(e){console.error("SYNTAX:",e.message);process.exit
 console.log("ok",process.argv[1],(h.length/1024).toFixed(1)+" KB");' "$1"
 }
 
-build dist/dot-by-dot-2027.html false ""
-build dist/dot-by-dot-2027-demo.html true "${SHOP_URL:-}"
+build dist/firstlight-2027.html false ""
+build dist/firstlight-2027-demo.html true "${SHOP_URL:-}"
 
 python3 tools/make_zip.py "${SHOP_NAME:-}" "${CLAUDE_URL:-}"

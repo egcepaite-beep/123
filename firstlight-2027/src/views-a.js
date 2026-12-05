@@ -8,7 +8,7 @@ function yearPicture(y){const rnd=mulberry(y*13+5),start=parse(y+"-01-01"),today
  return half(y+"-01-01",y+"-06-30")+half(y+"-07-01",y+"-12-31");}
 function vWelcome(){const y=defYear();
  const top=`<section class="wband"><div class="wrap"><div class="card-h" style="align-items:center"><p class="lbl">${esc(t("w_kicker",y))}</p></div>`+
-  `<h1 class="wt">${esc(t("w_title",y))}</h1><div class="yr" aria-hidden="true">${yearPicture(y)}</div>`+
+  `<h1 class="wt">${esc(t("w_title",y))}</h1><div class="wscene" aria-hidden="true">${welcomeScene()}</div>`+
   `<div class="wrow"><p class="wlead">${esc(t("w_lead"))}</p><div class="wbtns"><button type="button" class="btn pri" data-act="startSetup">${esc(t("w_start"))}</button><button type="button" class="btn ghost" data-act="startDemo">${esc(t("w_demo"))}</button></div></div>`+deskLine()+`</div></section>`;
  const main=`<div class="wpts">`+["w_p1","w_p2","w_p3"].map(k=>`<div><i></i><p>${esc(t(k))}</p></div>`).join("")+`</div>`+
   `<div class="wfoot"><span>${esc(t("w_private"))}</span><button type="button" class="btn link" data-act="importFile">${esc(t("w_import"))}</button></div>`;
@@ -43,14 +43,14 @@ function hero(main,dn){
  if(!main)return `<article class="hero"><div><p class="lbl">${esc(t("hero_lbl"))}</p><p class="hero-t">${esc(dn?t("hero_none_done"):t("hero_empty"))}</p><p class="foot" style="margin:0">${esc(dn?t("hero_none_done_s"):t("hero_empty_s"))}</p></div>`+
   (dn?"":`<div class="acts"><a class="btn pri" href="#goals">${esc(t("go_goals"))}</a></div>`)+`</article>`;
  const run=TM.id===main.id&&!TM.finished,g=goalById(main.goal);
- return `<article class="hero"><div class="hh"><p class="lbl">${esc(dn?t("hero_bonus"):t("hero_lbl"))}</p><p class="hero-t">${esc(main.text)}</p></div><div class="chips"><span class="chip">${esc(g?g.title:"")}</span>`+
+ return `<article class="hero"><div class="hh"><p class="lbl">${esc(dn?t("hero_bonus"):t("hero_lbl"))}</p><p class="hero-t">${esc(main.text)}</p></div><div class="chips"><span class="chip">${esc(g?g.title:"")}</span><span class="chip">${esc(t("st_min",stepMin(main)))}</span>`+
   (main.total?`<span class="chip">${esc(t("chip_of",main.count||0,main.total))}</span>`:"")+(main.star?`<span class="chip star">${esc(t("chip_star"))}</span>`:"")+`</div>`+
-  `<div class="timer" id="timer" data-id="${esc(main.id)}" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="tb" cx="60" cy="60" r="52"/><circle class="tr" cx="60" cy="60" r="52" stroke-dasharray="${CIRC.toFixed(2)}" stroke-dashoffset="0"/></svg><div class="tm"><span class="tn">5:00</span><span class="tl">${esc(t("t_min"))}</span></div></div>`+
-  `<div class="acts"><button type="button" class="btn pri" data-act="timer" data-id="${esc(main.id)}">${esc(run?t("b_stop"):t("b_start"))}</button><button type="button" class="btn ghost" data-act="done" data-id="${esc(main.id)}">${esc(t("done"))}</button><button type="button" class="btn ghost" data-act="skip" data-id="${esc(main.id)}">${esc(t("b_skip"))}</button></div>`+
+  `<div class="timer" id="timer" data-id="${esc(main.id)}" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="tb" cx="60" cy="60" r="52"/><circle class="tr" cx="60" cy="60" r="52" stroke-dasharray="${CIRC.toFixed(2)}" stroke-dashoffset="0"/></svg><div class="tm"><span class="tn">${stepMin(main)}:00</span><span class="tl">${esc(t("t_min"))}</span></div></div>`+
+  `<div class="acts"><button type="button" class="btn pri" data-act="timer" data-id="${esc(main.id)}">${esc(run?t("b_stop"):t("b_start",stepMin(main)))}</button><button type="button" class="btn ghost" data-act="done" data-id="${esc(main.id)}">${esc(t("done"))}</button><button type="button" class="btn ghost" data-act="skip" data-id="${esc(main.id)}">${esc(t("b_skip"))}</button></div>`+
   `<p class="foot">${esc(t("hero_foot"))}</p></article>`;}
 function moreCard(more){if(!more.length)return"";
  return `<div class="card"><p class="lbl">${esc(t("more_h"))}</p><div class="rows">`+more.map(s=>{const g=goalById(s.goal);
-  return `<div class="row"><div>${esc(s.text)}<small>${esc(g?g.title:"")}${s.total?" · "+esc(t("chip_of",s.count||0,s.total)):""}</small></div><button type="button" class="btn sm" data-act="done" data-id="${esc(s.id)}">${esc(t("done"))}</button></div>`;}).join("")+`</div></div>`;}
+  return `<div class="row"><div>${esc(s.text)}<small>${esc(g?g.title:"")} · ${esc(t("st_min",stepMin(s)))}${s.total?" · "+esc(t("chip_of",s.count||0,s.total)):""}</small></div><button type="button" class="btn sm" data-act="done" data-id="${esc(s.id)}">${esc(t("done"))}</button></div>`;}).join("")+`</div></div>`;}
 function habitsCard(td){const hs=habitList();
  if(!hs.length)return `<div class="card"><p class="lbl">${esc(t("hab_h"))}</p><p class="sub">${esc(t("hab_empty"))}</p><div style="margin-top:10px"><button type="button" class="btn sm" data-act="openSettings" data-id="habits">${esc(t("hab_manage"))}</button></div></div>`;
  const on=habitsOn(td),wk=weekDays();
@@ -83,8 +83,8 @@ function stripCard(td,st){let h=`<div class="card"><p class="lbl">${esc(t("strip
  return h+`</div><p class="note" style="margin:10px 0 0">${esc(t("strip_s",st.best))}</p></div>`;}
 function vToday(){const n=now(),td=iso(n),st=stats(),dn=nOf(td),main=pickMain(td),more=pickMore(td,main),rv=reviewDue();
  let h=`<div class="dayline"><h1>${esc(L_().dLong(n))}</h1><div class="pills">`+(dn?`<span class="pill ok">${esc(t("pill_filled"))}</span>`:"")+
-  `<span class="pill">${esc(t("pill_streak",st.cur))}</span><span class="pill">${esc(t("pill_week",weekCount()))}</span></div></div>`+nudge(td,dn,st);
- return h+`<div class="cols"><div class="stack">`+hero(main,dn)+moreCard(more)+habitsCard(td)+(rv?reviewForm(rv):"")+doneCard(td)+`</div><div class="stack">`+thoughtCard(n)+noteCard(td)+soonCard(td)+whyCard()+stripCard(td,st)+`</div></div>`;}
+  `<span class="pill">${esc(t("pill_streak",st.cur))}</span><span class="pill">${esc(t("pill_week",weekCount()))}</span></div></div>`+nudge(td,dn,st)+(D.settings.scene==="off"?"":dreamScene(td));
+ return h+`<div class="cols"><div class="stack">`+hero(main,dn)+moreCard(more)+habitsCard(td)+(rv?reviewForm(rv):"")+doneCard(td)+`</div><div class="stack">`+affCard(td)+thoughtCard(n)+noteCard(td)+soonCard(td)+whyCard()+stripCard(td,st)+`</div></div>`;}
 
 /* ---------- desktop app (Claude desktop app only) ---------- */
 function deskCanOpen(){return !!(DESK&&DESK.install&&typeof DESK.install.open==="function");}

@@ -74,7 +74,7 @@ const EVENING=[
 // [title, finding, how the planner uses it, source]
 const SCIENCE=[
  ["If–then plans","Deciding in advance “if X happens, I will do Y” makes people much more likely to follow through.","Every goal has its own if–then plan.","Gollwitzer & Sheeran, 2006: a review of 94 studies"],
- ["Five minutes is enough","Starting is the hardest part. A step too small to put off gets started more often, and once started it often continues.","Every step fits into five minutes, and that is enough for the day to count.","Habit research, e.g. B. J. Fogg, Tiny Habits, 2019"],
+ ["Five minutes is enough","Starting is the hardest part. A step too small to put off gets started more often, and once started it often continues.","Every step starts at five minutes (you can give it more), and that is enough for the day to count.","Habit research, e.g. B. J. Fogg, Tiny Habits, 2019"],
  ["Fresh starts","People take up goals more often after time landmarks: a Monday, the first of the month, a birthday.","Mondays and new months greet you as a clean slate.","Dai, Milkman & Riis, 2014"],
  ["One missed day changes nothing","In a study of habit formation, missing a single opportunity barely affected the habit. Long breaks were the risk.","After a break you get a welcome back, not a backlog.","Lally et al., 2010"],
  ["About 66 days","In the same study, a new behaviour became automatic after about 66 days for a typical participant, anywhere from 18 to 254.","The streak carries you through the first two months, the hardest part.","Lally et al., 2010"],
@@ -86,7 +86,7 @@ const SCIENCE=[
 // [full name, short label for the chart]
 const AREAS=[["Money","Money"],["Work and business","Work"],["Health and body","Health"],["Family and partner","Family"],["Friends","Friends"],["Home","Home"],["Learning","Learning"],["Rest and joy","Rest"]];
 const HABIT_PRESETS=["Move 30 minutes","Read 10 pages","In bed by 23:00","Drink 2 litres of water","5 minutes of quiet","Practise a language for 10 minutes","No phone in the first hour","Stretch for 5 minutes"];
-const PALETTES=[["forest",["#123D2A","#5FB487","#F4B400"]],["ocean",["#0E2E52","#5B9BD5","#FF7A59"]],["berry",["#4A1239","#C76AA3","#E9B949"]],["mono",["#1B1B1B","#7D7D78","#D23A3F"]]];
+const PALETTES=[["dream",["#3A2E5C","#E89AB4","#F6D04D"]],["forest",["#123D2A","#5FB487","#F4B400"]],["ocean",["#0E2E52","#5B9BD5","#FF7A59"]],["berry",["#4A1239","#C76AA3","#E9B949"]],["mono",["#1B1B1B","#7D7D78","#D23A3F"]]];
 
 /* ---------- sample year (demo) ---------- */
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -94,7 +94,7 @@ const BINGO_IDEAS=["Run 10 km","Watch a sunrise","Read 12 books","Swim in a lake
 function buildSample(year,keep){
  const Y=String(year),P=String(year-1),D=m=>Y+"-"+m;
  const d=defaults(year);
- Object.assign(d.settings,{start:P+"-12-01",palette:keep.palette,theme:keep.theme,weekStart:keep.weekStart});
+ Object.assign(d.settings,{start:P+"-12-01",palette:keep.palette,theme:keep.theme,weekStart:keep.weekStart,scene:keep.scene==="off"?"off":"on"});
  d.goals=[
   {id:"g1",title:"Run a 10 km race by October",success:"I cross the finish line of an official 10 km race.",why:"To feel strong and have energy for the people I love.",ifthen:"If it rains, I do 20 minutes of strength exercises at home."},
   {id:"g2",title:"Save a €3,000 safety cushion",success:"€3,000 sits in a separate savings account on December 31.",why:"So an unexpected bill is an inconvenience, not a crisis.",ifthen:"If I want to buy something over €50, I wait 48 hours."},
@@ -157,4 +157,46 @@ function buildSample(year,keep){
  d.reviews[ws(D("06-07"))]={good:"Ran three times, once in the rain.",hard:"Late evenings on my phone.",change:"The phone charges in the kitchen from 22:30.",at:D("06-13")};
  d.reviews[ws(D("05-31"))]={good:"Finished lesson 10 and actually enjoyed it.",hard:"Two days off sick.",change:"Smaller steps when energy is low.",at:D("06-06")};
  d.reviews[ws(D("05-24"))]={good:"Sold the old bike.",hard:"A busy week at work.",change:"Run before work on Tuesday and Thursday.",at:D("05-30")};
+ [["a3",20],["c1",15],["c2",10],["b6",15],["a5",10]].forEach(m=>{d.steps[m[0]].min=m[1];});
+ d.self="In "+Y+" I am calm, strong and curious. I keep small promises to myself, and my days have room for running, learning and the people I love.";
+ d.vision=[
+  {id:"v1",cat:0,text:"I have the energy to run 10 km and still dance at the after-party.",goal:"g1",img:""},
+  {id:"v2",cat:4,text:"I have €3,000 set aside, and money feels calm instead of scary.",goal:"g2",img:""},
+  {id:"v3",cat:3,text:"I do creative design work that people thank me for.",goal:"g3",img:""},
+  {id:"v4",cat:6,text:"I swim in the sea on a slow summer morning.",goal:"",img:""},
+  {id:"v5",cat:2,text:"I have a bright home with plants on every windowsill.",goal:"",img:""},
+  {id:"v6",cat:8,text:"I end most days with ten quiet minutes and a clear head.",goal:"",img:""}];
+ d.story="I wake up a few minutes before the alarm and the kitchen is full of light. Coffee by the window, ten quiet minutes, then a short run along the river. "+
+  "At work I'm sketching screens for a small studio, and someone says my case study is the reason they called me. "+
+  "After work I meet my sister for dinner and I pay without checking my balance first, because the cushion is there. I'm in bed by eleven, tired in a good way.";
+ d.ikigai=["Making things look lovely, long walks, deep talks","Explaining things simply, noticing details","Calm, clear help with everyday money","Design, teaching, writing","Help people feel calm about money through clear, friendly design"];
+ [["06-03",7],["06-05",37],["06-08",13],["06-10",0],["06-12",44],["06-15",24]].forEach(a=>{d.aff.log[D(a[0])]=a[1];});d.aff.skip[D("06-11")]=1;
  return d;}
+
+/* ---------- affirmation deck (original lines written for this planner) ---------- */
+const AFFS=[
+ "I am allowed to begin small.","My future self is cheering for the step I take today.","I already have what I need to start.",
+ "Good things find their way to me.","I keep the promises I make to myself.","I move gently, and I keep moving.",
+ "My home feels calm, warm and mine.","I am becoming the person I picture.","Money comes to me with ease and stays with care.",
+ "I trust the timing of my year.","I am proud of how far I have already come.","I give myself the kindness I give my friends.",
+ "Rest is part of my plan, not a break from it.","I choose progress over perfect.","My body is strong, and I thank it every day.",
+ "I am open to surprises even better than my plans.","Every small step opens a door.","I say yes to what lights me up.",
+ "I let go of what was never mine to carry.","My ideas matter, and I share them.","I stay calm in the middle of busy days.",
+ "Love is easy to give and easy to receive.","I learn quickly, and I enjoy learning.","I welcome new places, new people and new chances.",
+ "I make something beautiful every week.","I am exactly where I need to be to begin.","My dreams can be big while my steps stay small.",
+ "I have time for what matters to me.","I am the calm in my own story.","Today I choose one brave thing.",
+ "I deserve the life I am building.","I speak to myself with warmth.","Plenty is already on its way to me.",
+ "I finish what I start, one piece at a time.","I am surrounded by people who want good things for me.","My energy is precious, and I spend it well.",
+ "I can do hard things slowly.","Every morning is a fresh first light.","I trust myself to figure it out.",
+ "I celebrate small wins out loud.","Joy is on my to-do list.","I am growing lighter, freer and clearer.",
+ "My work is meaningful, and it is seen.","A quiet strength carries me.","I am grateful for this ordinary, lovely day.",
+ "I walk toward my dreams, and they walk toward me.","I keep my heart open and my boundaries clear.","Done today beats perfect someday.",
+ "I am writing a year I will love to remember.","Small and steady is my superpower."];
+
+/* ---------- vision board areas: [label, [sky, ground] colours, art motif] ---------- */
+const VCATS=[
+ ["Health & body",["#FDE9C9","#F6BACB"],"lemon"],["Love & family",["#F9D3E0","#E4C8F3"],"parasols"],
+ ["Home",["#D9E8F8","#F6D8E5"],"door"],["Career & work",["#E2DBF7","#C7E0F5"],"stairs"],
+ ["Money & security",["#FFF1C4","#F5D1BA"],"coins"],["Learning & growth",["#D9EFE5","#E2D8F5"],"chess"],
+ ["Travel & adventure",["#CDE5F7","#F8DAE5"],"mountains"],["Creativity & play",["#FBDFC8","#E3CDF3"],"fish"],
+ ["Inner peace",["#2B285A","#6A4E8E"],"moon"],["Friends & community",["#F6D6E3","#FCEAC2"],"balloons"]];

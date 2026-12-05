@@ -1,9 +1,9 @@
-DOT BY DOT 2027 - START HERE
+FIRSTLIGHT 2027 - START HERE
 
 Thank you for your purchase!
 
 1. OPEN IT
-   - Unzip the download, then double-click "Dot-by-Dot-2027.html".
+   - Unzip the download, then double-click "Firstlight-2027.html".
      It opens in your web browser. Nothing to install, no account,
      no subscription.
    - Best on a computer in Chrome, Edge, Firefox or Safari.
@@ -15,8 +15,19 @@ Thank you for your purchase!
      daily habits. It takes about five minutes.
    - Want to look around first? "Explore with sample data" opens a full
      demo year. Nothing in the demo is saved.
-   - Every day: open Today, start the 5-minute timer, press "Done".
-     That day's dot fills in on the Year page.
+   - Every day: open Today. Your steps and habits are pieces on the
+     dream path. Click a piece and the wanderer walks to it; click it
+     again (or press Done) to tick it off. When everything is ticked,
+     the door at the top of the stairs opens. That day's dot fills in
+     on the Year page.
+   - Steps take 5 minutes unless you say otherwise: add "- 10 min" to
+     the end of a step, or click the minutes on the Goals page.
+   - Each day you are asked "Open an affirmation card today?". Say yes
+     or "Not today". Cards you open collect on the Vision page.
+   - Vision: write who you are becoming, make up to 10 vision cards with
+     your own photos, and describe a day in your dream life. The planner
+     needs no AI; if you use an AI chat, "Copy the prompt" gives you a
+     ready-made request for a 12-week plan.
 
 3. WHERE YOUR PLANS ARE KEPT
    - Everything stays in this browser on this device. Nothing is sent
@@ -25,6 +36,8 @@ Thank you for your purchase!
      If you move or rename the file, or open it in another browser,
      the planner starts empty: just restore your backup (step 4).
    - Clearing your browser's history or "site data" can delete your plans.
+   - Photos on vision cards are made smaller and kept with your plans.
+     They are included in your backup file.
 
 4. BACKUPS - PLEASE DO THIS
    - Settings (gear icon) > Backup > "Download backup".
@@ -56,7 +69,8 @@ Thank you for your purchase!
    - Download a backup there too, now and then.
 
 7. SETTINGS
-   - Year, first day of the week, four colour themes, light or dark,
-     your habits and your numbers.
+   - Year, first day of the week, the Dream look or four plain colour
+     themes, light or dark, the walking scene on or off, your habits
+     and your numbers.
 
 Questions? Write to the shop where you bought the planner.
