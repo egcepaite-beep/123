@@ -1,0 +1,62 @@
+DOT BY DOT 2027 - START HERE
+
+Thank you for your purchase!
+
+1. OPEN IT
+   - Unzip the download, then double-click "Dot-by-Dot-2027.html".
+     It opens in your web browser. Nothing to install, no account,
+     no subscription.
+   - Best on a computer in Chrome, Edge, Firefox or Safari.
+   - It works offline. With an internet connection it uses its own fonts;
+     without one it uses your system fonts.
+
+2. FIRST STEPS
+   - "Set up my year": choose the year, up to three goals and a few
+     daily habits. It takes about five minutes.
+   - Want to look around first? "Explore with sample data" opens a full
+     demo year. Nothing in the demo is saved.
+   - Every day: open Today, start the 5-minute timer, press "Done".
+     That day's dot fills in on the Year page.
+
+3. WHERE YOUR PLANS ARE KEPT
+   - Everything stays in this browser on this device. Nothing is sent
+     anywhere, and nobody else can see it.
+   - Keep using the same browser and keep the file in the same folder.
+     If you move or rename the file, or open it in another browser,
+     the planner starts empty: just restore your backup (step 4).
+   - Clearing your browser's history or "site data" can delete your plans.
+
+4. BACKUPS - PLEASE DO THIS
+   - Settings (gear icon) > Backup > "Download backup".
+     You get a small .json file. Keep it somewhere safe.
+   - Do it once a week, and before you clear your browser or change computer.
+   - To restore: Settings > "Restore from file",
+     or "Restore from a backup" on the start screen.
+   - To move to another computer: download a backup, open the planner
+     there, restore the backup.
+
+5. AS AN APP IN CLAUDE (OPTIONAL)
+   - If your order message includes a Claude link, you can also use the
+     planner as an app of its own through the Claude desktop app
+     (Mac, Windows or Linux). A free Claude account is enough.
+   - Open the link in the Claude desktop app and click "Install as app"
+     on the start screen, or choose Install as app from the page's menu.
+     The planner gets its own window and icon.
+   - Claude's "Install as app" is a beta feature. The app needs an
+     internet connection and you signed in to Claude.
+   - Plans in the app are kept on that computer, separately from the file
+     version. To move them across, download a backup in one and restore
+     it in the other. Download backups in the app too.
+
+6. PHONE OR TABLET
+   - If your order message includes a web link, open it on your phone and
+     add it to your Home Screen. (On iPhone and iPad, Safari can clear the
+     data of websites you have not opened for 7 days; a Home Screen icon
+     avoids that.) Your plans still stay only on that device.
+   - Download a backup there too, now and then.
+
+7. SETTINGS
+   - Year, first day of the week, four colour themes, light or dark,
+     your habits and your numbers.
+
+Questions? Write to the shop where you bought the planner.
