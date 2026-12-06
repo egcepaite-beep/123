@@ -18,13 +18,13 @@ function fmtN(v){return new Intl.NumberFormat(L_().loc,{maximumFractionDigits:1}
 function fmtU(v,u){const n=fmtN(v);if(!u)return n;return ["$","£","¥"].indexOf(u)>=0?u+n:n+" "+u;}
 
 /* ---------- state ---------- */
-const KEY="firstlight:v1";
+const KEY="dreamwalk:v1";
 let D=null,DEMO=false,DEMO_DATE=null,CAN_STORE=true,DL=null,DESK=null,IN_CLAUDE=false;
 const UI={screen:"welcome",view:"today",selDay:null,wheelMode:"now",bingoEdit:false,editGoal:null,delGoal:0,qMode:null,modal:false,reset:0,pendingImport:null,reviewOpen:false,setupHabits:[0,1,2],setupOwn:[],metric:0,showBackup:false,mOff:0,desk:null,inApp:false,walkAt:null,focusWalk:false,affFlip:null,editVision:null,delVision:null,photoFor:null,showPrompt:false};
 const drafts={};
 function defYear(){const n=new Date();return n.getMonth()>=9?n.getFullYear()+1:n.getFullYear();}
 function todayReal(){return iso(new Date());}
-function defaults(year){return{app:"firstlight",v:1,created:todayReal(),
+function defaults(year){return{app:"dreamwalk",v:1,created:todayReal(),
  settings:{year:year||defYear(),start:todayReal(),weekStart:1,palette:"dream",theme:"auto",scene:"on"},
  goals:[],steps:{},days:{},habits:[],hlog:{},metrics:[],milestones:{},dates:{},
  bingo:Array.from({length:16},()=>({text:"",done:false})),wheel:Array.from({length:8},()=>({now:null,target:null})),
@@ -54,7 +54,7 @@ function normalize(x){
 
 /* ---------- storage ---------- */
 function storageOK(){try{const k="__dbd";localStorage.setItem(k,"1");localStorage.removeItem(k);return true;}catch(e){return false;}}
-function loadData(){if(!CAN_STORE)return null;try{const raw=localStorage.getItem(KEY);return raw?normalize(JSON.parse(raw)):null;}catch(e){return null;}}
+function loadData(){if(!CAN_STORE)return null;try{const raw=localStorage.getItem(KEY)||localStorage.getItem("firstlight:v1");return raw?normalize(JSON.parse(raw)):null;}catch(e){return null;}}
 let saveT=null;
 function persistNow(){clearTimeout(saveT);saveT=null;if(DEMO||!D||!CAN_STORE)return;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){CAN_STORE=false;toast(t("savefail"));render();}}
 function persist(){if(DEMO)return;clearTimeout(saveT);saveT=setTimeout(persistNow,200);}
@@ -153,13 +153,13 @@ function toast(msg,act,fn){const el=$("#toast");el.innerHTML="<span>"+esc(msg)+"
 function applyLook(){const r=document.documentElement,s=D?D.settings:{palette:"dream",theme:"auto"};
  const viewer=r.getAttribute("data-theme");const m=s.theme==="auto"?(viewer==="dark"||viewer==="light"?viewer:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")):s.theme;
  r.setAttribute("data-palette",s.palette);r.setAttribute("data-mode",m);
- document.title="Firstlight "+(D?Y():defYear());}
+ document.title="Dreamwalk "+(D?Y():defYear());}
 
 /* ---------- backup ---------- */
-function backupText(){return JSON.stringify({app:"firstlight",v:1,exported:todayReal(),data:D},null,1);}
+function backupText(){return JSON.stringify({app:"dreamwalk",v:1,exported:todayReal(),data:D},null,1);}
 function readBackup(text){let o;try{o=JSON.parse(text);}catch(e){return null;}if(!o||typeof o!=="object")return null;
- if(o.app==="firstlight"&&o.data&&o.data.settings)return normalize(o.data);if(o.settings&&o.steps)return normalize(o);return null;}
-function downloadBackup(){const name="firstlight-"+Y()+"-backup-"+todayReal()+".json",text=backupText();
+ if((o.app==="dreamwalk"||o.app==="firstlight")&&o.data&&o.data.settings)return normalize(o.data);if(o.settings&&o.steps)return normalize(o);return null;}
+function downloadBackup(){const name="dreamwalk-"+Y()+"-backup-"+todayReal()+".json",text=backupText();
  if(DL){DL.save({filename:name,data:text}).then(()=>toast(t("bk_dl_ok"))).catch(e=>toast(e&&e.code==="declined"?t("bk_dl_no"):t("bk_dl_fail")));return;}
  if(IN_CLAUDE){toast(t("bk_dl_fail"));UI.showBackup=true;render();return;}
  try{const u=URL.createObjectURL(new Blob([text],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast(t("bk_dl_ok"));}

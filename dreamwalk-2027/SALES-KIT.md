@@ -1,4 +1,4 @@
-# Firstlight 2027: pardavimo rinkinys
+# Dreamwalk 2027: pardavimo rinkinys
 
 Svajingas, pastelinis interaktyvus metų planuoklis anglų kalba, viename HTML faile: kasdienis kelias kaip mažas žaidimas, afirmacijų kortelės, vizijų lenta su savo nuotraukomis, tikslai, įpročiai ir 365 taškų metai. Pirkėjas jį atsidaro naršyklėje ir naudoja be paskyros, be prenumeratos ir be interneto. Tas pats planuoklis veikia ir Claude: iš tavo bendrinamos nuorodos pirkėjas gali jį įsidiegti kaip atskirą programėlę per Claude darbalaukio programą. Sukurtas pagal „Mano 2027“, bet be asmeninių duomenų, be AI trenerio ir be autorių teisių saugomų citatų.
 
@@ -6,9 +6,9 @@ Svajingas, pastelinis interaktyvus metų planuoklis anglų kalba, viename HTML f
 
 | Failas | Kam |
 |---|---|
-| `dist/Firstlight-2027.zip` | **Tai ir parduodi.** Planuoklis + `START-HERE.txt` (instrukcija) + `LICENSE.txt` |
-| `dist/firstlight-2027.html` | Tas pats planuoklis, be ZIP (savo bandymams) |
-| `dist/firstlight-2027-demo.html` | Vieša demonstracija: tik pavyzdiniai duomenys, nėra kaip susikurti savo metų ar atkurti kopijos, mygtukas „Get your own copy“ |
+| `dist/Dreamwalk-2027.zip` | **Tai ir parduodi.** Planuoklis + `START-HERE.txt` (instrukcija) + `LICENSE.txt` |
+| `dist/dreamwalk-2027.html` | Tas pats planuoklis, be ZIP (savo bandymams) |
+| `dist/dreamwalk-2027-demo.html` | Vieša demonstracija: tik pavyzdiniai duomenys, nėra kaip susikurti savo metų ar atkurti kopijos, mygtukas „Get your own copy“ |
 | `listing/01…10.png` | 10 skelbimo nuotraukų, 2400×1800 px (4:3) |
 | `buyer/` | Pirkėjo instrukcijos ir licencijos šaltiniai |
 | `build.sh` | Perkuria `dist/` iš `src/` |
@@ -24,7 +24,7 @@ Svajingas, pastelinis interaktyvus metų planuoklis anglų kalba, viename HTML f
 - [ ] **Parduotuvės nuoroda demonstracijoje.** Kai turėsi skelbimo nuorodą, perkursiu demonstraciją su `SHOP_URL`, ir joje atsiras mygtukas „Get your own copy“.
 - [ ] **Claude nuoroda (jei renkiesi 3 skyriaus B būdą).** Pasidalink pilna versija viešai ir atsiųsk man nuorodą: įrašysiu ją į pirkėjo instrukciją ZIP'e (`CLAUDE_URL`).
 - [ ] **Išbandyk kaip pirkėjas:** atsisiųsk ZIP, išarchyvuok, atidaryk Chrome → susikurk metus → Settings → „Download backup“ → „Start over“ → atkurk iš kopijos.
-- [ ] **Pavadinimas.** „Firstlight“ yra darbinis pavadinimas: paieškok Etsy, Google ir EUIPO / USPTO prekių ženklų bazėse „Firstlight planner“. Jei yra panašus ženklas planuoklių ar programėlių srityje, rinkis kitą (pvz., „Pebble Year“ ar „Stepstone Year“): pakeisiu per kelias minutes.
+- [ ] **Pavadinimas.** „Dreamwalk 2027“ pasirinktas pavadinimas. Prieš skelbdama (-as) paieškok Etsy, Google ir EUIPO / USPTO prekių ženklų bazėse „Dreamwalk“: jei yra registruotas panašus ženklas planuoklių, programėlių ar skaitmeninių produktų klasėse, pasakyk, ir pervadinsiu (atsarginiai variantai: „Lemon Moon Planner“, „Open Door Year“).
 - [ ] **AI naudojimo atskleidimas.** Etsy ir kai kurios kitos platformos prašo nurodyti, jei produktas kurtas su AI pagalba. Pasitikrink galiojančias taisykles ir, jei reikia, pridėk sakinį aprašyme.
 - [ ] **Mokesčiai.** Etsy ir Gumroad paprastai patys surenka ES PVM už skaitmenines prekes, bet pasitikrink savo platformos taisykles. Parduodant per savo svetainę ES PVM (OSS) tenka tau. Lietuvoje pajamoms reikės individualios veiklos ar verslo liudijimo: geriausia pasitarti su buhalteriu ar VMI.
 
@@ -52,7 +52,7 @@ Ką svarbu žinoti apie B būdą:
 
 ## 4. Kur parduoti
 
-- **Etsy**: didžiausia skaitmeninių planuoklių rinka. Įkelk `Firstlight-2027.zip` kaip „Digital file“. 10 nuotraukų tinka tiesiai (Etsy leidžia iki 10).
+- **Etsy**: didžiausia skaitmeninių planuoklių rinka. Įkelk `Dreamwalk-2027.zip` kaip „Digital file“. 10 nuotraukų tinka tiesiai (Etsy leidžia iki 10).
 - **Gumroad / Payhip / Lemon Squeezy**: paprasčiau, mažesni mokesčiai, gali įdėti demonstracijos nuorodą.
 - **Savo socialiniuose tinkluose**: Payhip ar Gumroad nuoroda + demonstracijos nuoroda.
 
@@ -87,7 +87,7 @@ Idėja vaizdo įrašui (Etsy leidžia 5–15 s): ekrano įrašas, kaip paspaudi 
 Interactive 2027 Vision Board & Goal Planner, Dreamy Pastel Digital Planner, Affirmation Cards, Habit Tracker, No Subscription
 
 **Pavadinimas (Gumroad / Payhip):**
-Firstlight 2027: a dreamy planner you walk through, one small step a day
+Dreamwalk 2027: a dreamy planner you walk through, one small step a day
 
 **Žymos (Etsy, 13 vnt.):**
 `2027 planner`, `vision board 2027`, `digital planner`, `goal planner`, `habit tracker`, `affirmation cards`, `365 affirmations`, `pastel planner`, `manifestation`, `new year goals`, `dream life planner`, `self care planner`, `ikigai`
@@ -99,7 +99,7 @@ Walk into 2027, one small step at a time.
 
 Imagine opening your planner and stepping into a soft pastel dreamscape: pink salt flats, a crescent moon, a goldfish floating by, and a little wanderer on a checkered path. Every small step you planned for today is a piece on that path. Tick them off one by one and she walks to the top of the white stairs, where a door opens. That's your day, done.
 
-Firstlight 2027 is an interactive planner, vision board and habit tracker that runs in your web browser. No AI subscription needed, no account, no app store.
+Dreamwalk 2027 is an interactive planner, vision board and habit tracker that runs in your web browser. No AI subscription needed, no account, no app store.
 
 Try the live demo: [your demo link]
 
@@ -128,7 +128,7 @@ PRIVATE BY DESIGN
 
 WHAT YOU GET
 A ZIP file with:
-• Firstlight-2027.html: the planner (one file)
+• Dreamwalk-2027.html: the planner (one file)
 • START-HERE.txt: a short guide
 • LICENSE.txt: personal-use licence
 
@@ -148,7 +148,7 @@ PLEASE NOTE
 
 ```
 BONUS: USE IT AS A DESKTOP APP
-Your guide includes a link to install Firstlight as an app through the Claude desktop app (Mac, Windows or Linux). A free Claude account is enough. Claude's "Install as app" is a beta feature and needs an internet connection.
+Your guide includes a link to install Dreamwalk as an app through the Claude desktop app (Mac, Windows or Linux). A free Claude account is enough. Claude's "Install as app" is a beta feature and needs an internet connection.
 ```
 
 ## 8. Dažni pirkėjų klausimai (galima įdėti į skelbimą)

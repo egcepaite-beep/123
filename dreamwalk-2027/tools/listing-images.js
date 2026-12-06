@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path'),os=require('os');
 const ROOT=path.resolve(__dirname,'..');
-const APP='file://'+path.join(ROOT,'dist','firstlight-2027.html');
+const APP='file://'+path.join(ROOT,'dist','dreamwalk-2027.html');
 const OUT=path.join(ROOT,'listing');
 const RAW=fs.mkdtempSync(path.join(os.tmpdir(),'fl-raw-'));
 fs.mkdirSync(OUT,{recursive:true});
@@ -52,7 +52,7 @@ function head(cap,sub){return `<div style="position:absolute;left:0;right:0;top:
  for(const v of ['today','vision','me'])await shot(phone,`ph-${v}.png`,{view:v});
  const comp={
   '01-cover.png':page(`<div style="position:absolute;left:60px;top:0;bottom:0;width:430px;display:flex;flex-direction:column;justify-content:center">
-   <p class="k">Firstlight · interactive planner for 2027</p><h1>Walk into 2027, <em>one small step at a time.</em></h1>
+   <p class="k">Dreamwalk · interactive planner for 2027</p><h1>Walk into 2027, <em>one small step at a time.</em></h1>
    <ul><li>A dreamy path you walk each day, like a little game</li><li>Affirmation cards you can choose to open</li><li>Vision board with your own photos</li><li>Goals, habits, 365-dot year, ikigai</li></ul>
    <p class="small">No account · no AI subscription needed · works offline</p></div>
    ${browser('desk-today.png','left:520px;top:90px;width:640px')}<div class="phone" style="left:940px;top:380px;width:230px"><img src="ph-today.png"></div>`,WASH),

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Builds Firstlight 2027 from src/ into dist/:
-#   dist/firstlight-2027.html       the product (full planner)
-#   dist/firstlight-2027-demo.html  public demo: sample data only, "Get your own copy" button
-#   dist/Firstlight-2027.zip        what the buyer downloads (planner + START-HERE + LICENSE)
+# Builds Dreamwalk 2027 from src/ into dist/:
+#   dist/dreamwalk-2027.html       the product (full planner)
+#   dist/dreamwalk-2027-demo.html  public demo: sample data only, "Get your own copy" button
+#   dist/Dreamwalk-2027.zip        what the buyer downloads (planner + START-HERE + LICENSE)
 # Optional settings:
 #   SHOP_URL="https://..."     link for the demo's "Get your own copy" button (hidden when empty)
 #   SHOP_NAME="My Shop"        shop name written into LICENSE.txt in the ZIP
@@ -30,7 +30,7 @@ try{new Function(m[1]);}catch(e){console.error("SYNTAX:",e.message);process.exit
 console.log("ok",process.argv[1],(h.length/1024).toFixed(1)+" KB");' "$1"
 }
 
-build dist/firstlight-2027.html false ""
-build dist/firstlight-2027-demo.html true "${SHOP_URL:-}"
+build dist/dreamwalk-2027.html false ""
+build dist/dreamwalk-2027-demo.html true "${SHOP_URL:-}"
 
 python3 tools/make_zip.py "${SHOP_NAME:-}" "${CLAUDE_URL:-}"

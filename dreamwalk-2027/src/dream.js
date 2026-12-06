@@ -1,4 +1,4 @@
-/* ---------- Firstlight: minutes per step, dream walk, affirmation deck, vision board, ikigai ---------- */
+/* ---------- Dreamwalk: minutes per step, dream walk, affirmation deck, vision board, ikigai ---------- */
 // All art below is drawn in code for this planner (no image files, no third-party art).
 
 /* ---------- minutes per step ---------- */

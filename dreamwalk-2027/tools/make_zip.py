@@ -26,9 +26,9 @@ if claude:
         sys.exit("START-HERE.txt: the Claude paragraph was not found")
     start = start.replace(old, new)
 
-with zipfile.ZipFile("dist/Firstlight-2027.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    z.write("dist/firstlight-2027.html", "Firstlight-2027/Firstlight-2027.html")
-    z.writestr("Firstlight-2027/START-HERE.txt", start)
-    z.writestr("Firstlight-2027/LICENSE.txt", lic)
+with zipfile.ZipFile("dist/Dreamwalk-2027.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    z.write("dist/dreamwalk-2027.html", "Dreamwalk-2027/Dreamwalk-2027.html")
+    z.writestr("Dreamwalk-2027/START-HERE.txt", start)
+    z.writestr("Dreamwalk-2027/LICENSE.txt", lic)
 
-print("ok dist/Firstlight-2027.zip" + (" (with Claude link)" if claude else ""))
+print("ok dist/Dreamwalk-2027.zip" + (" (with Claude link)" if claude else ""))

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Firstlight 2027</title>
+<title>Dreamwalk 2027</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":[]}</script>
-<meta name="description" content="Firstlight 2027: a dreamy goal, habit and vision dashboard. One small step a day, walked like a little game.">
+<meta name="description" content="Dreamwalk 2027: a dreamy goal, habit and vision dashboard. One small step a day, walked like a little game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..700&family=Hanken+Grotesk:wght@400..700&display=swap">
 <script>
 /* Set colour palette and light/dark mode before the first paint. */
 (function(){var r=document.documentElement,p="dream",th="auto";
-try{var d=JSON.parse(localStorage.getItem("firstlight:v1")||"null");if(d&&d.settings){p=d.settings.palette||p;th=d.settings.theme||th;}}catch(e){}
+try{var d=JSON.parse(localStorage.getItem("dreamwalk:v1")||"null");if(d&&d.settings){p=d.settings.palette||p;th=d.settings.theme||th;}}catch(e){}
 var m=th==="auto"?(r.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")):th;
 r.setAttribute("data-palette",p);r.setAttribute("data-mode",m==="dark"?"dark":"light");})();
 </script>
@@ -485,7 +485,7 @@ en:{
  dDay:d=>I18N.en.months[d.getMonth()]+" "+d.getDate(),
  dShort:d=>I18N.en.monS[d.getMonth()]+" "+d.getDate(),
  days:enDays, steps:enSteps,
- my:"My", product:"Firstlight",
+ my:"My", product:"Dreamwalk",
  tab_today:"Today", tab_vision:"Vision", tab_year:"Year", tab_goals:"Goals", tab_me:"Me",
  settings:"Settings", close:"Close", save:"Save", cancel:"Cancel", add:"Add", remove:"Remove", edit:"Edit", undo:"Undo", restore:"Restore", done:"Done", saved:"Saved.", undone:"Undone.",
  yl_before:(n,y)=>enDays(n)+" until "+y,
@@ -495,7 +495,7 @@ en:{
  demo_b:"Sample data. Nothing you change here is saved.", demo_go:"Start my own year",demo_back:"Back to my year",demo_only_b:"Live demo with sample data. Try anything: nothing is saved.",demo_buy:"Get your own copy",
  nostore:"This browser is not letting the planner save. Download a backup in Settings before you close the tab.",
  savefail:"Couldn't save. The browser's storage may be full.",
- w_kicker:y=>"Firstlight · a planner for "+y,
+ w_kicker:y=>"Dreamwalk · a planner for "+y,
  w_title:y=>"Walk into "+y+", one small step at a time.",
  w_lead:"A soft, dreamy planner that feels like a little game. Your small steps become pieces on a path; tick them off and the door at the top opens. No account, no AI subscription: everything stays in this browser.",
  w_start:"Set up my year", w_demo:"Explore with sample data", w_import:"Restore from a backup",
@@ -582,9 +582,9 @@ en:{
  rvs_lbl:"Weekly reviews", rvs_h:"What the weeks taught you", rvs_week:d=>"Week of "+d, rvs_empty:"Your weekly reviews will collect here.", rvs_write:"Write this week's review",
  sc_lbl:"Why it works", sc_h:"The ideas behind this planner", sc_sub:"Nine findings from psychology research, each with its source and where it lives in the planner.", sc_here:"Here:",
  se_general:"General", se_year:"Year", se_week:"Week starts on", se_mon:"Monday", se_sun:"Sunday",
- desk_h:"Desktop app", desk_s:"Install Firstlight as an app on this computer, with its own window and icon.", desk_move:"Plans saved here may not carry over by themselves: download a backup first, then restore it in the app.",
- desk_w:"Using the Claude desktop app? Keep Firstlight in its own window, one click away.", desk_inst:"Install as app", desk_open:"Open the app", desk_have:"Firstlight is installed on this computer.",
- desk_ok:"Installing. Claude will add Firstlight to your apps.", desk_fail:"Couldn’t install from here. In the Claude desktop app, choose Install as app from this page’s menu.", desk_open_fail:"Couldn’t open the app. Open Firstlight from your apps instead.",
+ desk_h:"Desktop app", desk_s:"Install Dreamwalk as an app on this computer, with its own window and icon.", desk_move:"Plans saved here may not carry over by themselves: download a backup first, then restore it in the app.",
+ desk_w:"Using the Claude desktop app? Keep Dreamwalk in its own window, one click away.", desk_inst:"Install as app", desk_open:"Open the app", desk_have:"Dreamwalk is installed on this computer.",
+ desk_ok:"Installing. Claude will add Dreamwalk to your apps.", desk_fail:"Couldn’t install from here. In the Claude desktop app, choose Install as app from this page’s menu.", desk_open_fail:"Couldn’t open the app. Open Dreamwalk from your apps instead.",
  se_look:"Look", se_pal:"Colours", pal_dream:"Dream", pal_forest:"Forest", pal_ocean:"Ocean", pal_berry:"Berry", pal_mono:"Mono",
  se_theme:"Light or dark", th_auto:"Automatic", th_light:"Light", th_dark:"Dark",
  se_hab:"Daily habits", se_hab_s:"Up to 8. Removing a habit keeps its past ticks.", se_hab_add:"New habit", se_hab_max:"Eight habits is the limit. Fewer stick better.",
@@ -594,12 +594,12 @@ en:{
  se_bk:"Backup", se_bk_s:"Your data lives only in this browser. Download a backup now and then; use it to move to another device too.",
  bk_dl:"Download backup", bk_copy:"Copy backup text", bk_file:"Restore from file", bk_paste:"Or paste backup text", bk_paste_go:"Restore from text",
  bk_confirm:"Restoring replaces everything in the planner with the backup. Continue?", bk_yes:"Yes, restore",
- bk_ok:"Backup restored.", bk_bad:"That doesn't look like a Firstlight backup.",
+ bk_ok:"Backup restored.", bk_bad:"That doesn't look like a Dreamwalk backup.",
  bk_dl_ok:"Backup downloaded.", bk_dl_no:"Download cancelled.", bk_dl_fail:"This view can't download files. Use Copy instead.",
  bk_copied:"Backup copied. Paste it into a note or an email to keep it.", bk_copy_fail:"Copy failed. Select the text below and copy it by hand.",
  se_reset:"Start over", se_reset_s:"Erase everything in this browser and return to the welcome screen.",
  reset_b:"Erase all data", reset_b2:"Click again to erase everything", reset_ok:"Everything erased.",
- about:y=>"Firstlight "+y+" · version 1.0 · For personal use. Your data never leaves this device.",
+ about:y=>"Dreamwalk "+y+" · version 1.0 · For personal use. Your data never leaves this device.",
  demo_nosave:"Sample data: changes are not saved.",
  st_min:n=>n+" min", st_min_l:n=>"Time for this step: "+n+" minutes. Click to change.", st_min_h:"Add “- 10 min” to the end of a line to set its time (5 minutes if you leave it out).",
  wk_lbl:"Today's path", wk_prog:(d,n)=>d+" of "+n+" done", wk_hint:"Click a piece to walk there, then click it again (or press Done) to tick it off. Arrow keys work too.",
@@ -623,7 +623,7 @@ en:{
  vi_story_l:"A day in my dream life", vi_story_h:"Write one ordinary day", vi_story_s:y=>"A normal weekday late in "+y+", written as if it already happened: where you wake up, what you do, who you see, how it feels.",
  vi_story_ph:"I wake up a few minutes before the alarm…",
  vi_ai_l:"Optional", vi_ai_h:"Turn it into a plan with an AI chat",
- vi_ai_s:"Firstlight works without any AI. If you already use an AI chat (free versions are fine), copy this prompt and paste it there. You get a 12-week plan with 5 to 15-minute daily steps you can paste straight into Goals.",
+ vi_ai_s:"Dreamwalk works without any AI. If you already use an AI chat (free versions are fine), copy this prompt and paste it there. You get a 12-week plan with 5 to 15-minute daily steps you can paste straight into Goals.",
  vi_ai_copy:"Copy the prompt", vi_ai_show:"Show the prompt", vi_ai_hide:"Hide the prompt", vi_ai_ok:"Prompt copied. Paste it into your AI chat.", vi_ai_sel:"Copying was blocked here. The prompt is selected below: copy it with your keyboard.",
  ik_lbl:"Ikigai", ik_h:"Where your year makes sense", ik_sub:"Four questions that overlap. Where the answers meet is a direction worth walking toward this year.",
  ik_0:"What I love", ik_1:"What I'm good at", ik_2:"What the world needs from me", ik_3:"What I can be paid for", ik_4:"My direction this year",
@@ -860,13 +860,13 @@ function fmtN(v){return new Intl.NumberFormat(L_().loc,{maximumFractionDigits:1}
 function fmtU(v,u){const n=fmtN(v);if(!u)return n;return ["$","£","¥"].indexOf(u)>=0?u+n:n+" "+u;}
 
 /* ---------- state ---------- */
-const KEY="firstlight:v1";
+const KEY="dreamwalk:v1";
 let D=null,DEMO=false,DEMO_DATE=null,CAN_STORE=true,DL=null,DESK=null,IN_CLAUDE=false;
 const UI={screen:"welcome",view:"today",selDay:null,wheelMode:"now",bingoEdit:false,editGoal:null,delGoal:0,qMode:null,modal:false,reset:0,pendingImport:null,reviewOpen:false,setupHabits:[0,1,2],setupOwn:[],metric:0,showBackup:false,mOff:0,desk:null,inApp:false,walkAt:null,focusWalk:false,affFlip:null,editVision:null,delVision:null,photoFor:null,showPrompt:false};
 const drafts={};
 function defYear(){const n=new Date();return n.getMonth()>=9?n.getFullYear()+1:n.getFullYear();}
 function todayReal(){return iso(new Date());}
-function defaults(year){return{app:"firstlight",v:1,created:todayReal(),
+function defaults(year){return{app:"dreamwalk",v:1,created:todayReal(),
  settings:{year:year||defYear(),start:todayReal(),weekStart:1,palette:"dream",theme:"auto",scene:"on"},
  goals:[],steps:{},days:{},habits:[],hlog:{},metrics:[],milestones:{},dates:{},
  bingo:Array.from({length:16},()=>({text:"",done:false})),wheel:Array.from({length:8},()=>({now:null,target:null})),
@@ -896,7 +896,7 @@ function normalize(x){
 
 /* ---------- storage ---------- */
 function storageOK(){try{const k="__dbd";localStorage.setItem(k,"1");localStorage.removeItem(k);return true;}catch(e){return false;}}
-function loadData(){if(!CAN_STORE)return null;try{const raw=localStorage.getItem(KEY);return raw?normalize(JSON.parse(raw)):null;}catch(e){return null;}}
+function loadData(){if(!CAN_STORE)return null;try{const raw=localStorage.getItem(KEY)||localStorage.getItem("firstlight:v1");return raw?normalize(JSON.parse(raw)):null;}catch(e){return null;}}
 let saveT=null;
 function persistNow(){clearTimeout(saveT);saveT=null;if(DEMO||!D||!CAN_STORE)return;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){CAN_STORE=false;toast(t("savefail"));render();}}
 function persist(){if(DEMO)return;clearTimeout(saveT);saveT=setTimeout(persistNow,200);}
@@ -995,13 +995,13 @@ function toast(msg,act,fn){const el=$("#toast");el.innerHTML="<span>"+esc(msg)+"
 function applyLook(){const r=document.documentElement,s=D?D.settings:{palette:"dream",theme:"auto"};
  const viewer=r.getAttribute("data-theme");const m=s.theme==="auto"?(viewer==="dark"||viewer==="light"?viewer:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")):s.theme;
  r.setAttribute("data-palette",s.palette);r.setAttribute("data-mode",m);
- document.title="Firstlight "+(D?Y():defYear());}
+ document.title="Dreamwalk "+(D?Y():defYear());}
 
 /* ---------- backup ---------- */
-function backupText(){return JSON.stringify({app:"firstlight",v:1,exported:todayReal(),data:D},null,1);}
+function backupText(){return JSON.stringify({app:"dreamwalk",v:1,exported:todayReal(),data:D},null,1);}
 function readBackup(text){let o;try{o=JSON.parse(text);}catch(e){return null;}if(!o||typeof o!=="object")return null;
- if(o.app==="firstlight"&&o.data&&o.data.settings)return normalize(o.data);if(o.settings&&o.steps)return normalize(o);return null;}
-function downloadBackup(){const name="firstlight-"+Y()+"-backup-"+todayReal()+".json",text=backupText();
+ if((o.app==="dreamwalk"||o.app==="firstlight")&&o.data&&o.data.settings)return normalize(o.data);if(o.settings&&o.steps)return normalize(o);return null;}
+function downloadBackup(){const name="dreamwalk-"+Y()+"-backup-"+todayReal()+".json",text=backupText();
  if(DL){DL.save({filename:name,data:text}).then(()=>toast(t("bk_dl_ok"))).catch(e=>toast(e&&e.code==="declined"?t("bk_dl_no"):t("bk_dl_fail")));return;}
  if(IN_CLAUDE){toast(t("bk_dl_fail"));UI.showBackup=true;render();return;}
  try{const u=URL.createObjectURL(new Blob([text],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast(t("bk_dl_ok"));}
@@ -1320,7 +1320,7 @@ function placeDay(){const box=document.querySelector(".dcard .daybox"),dot=docum
  let top=dr.bottom-cr.top+8;if(top+bh>cr.height-8&&dr.top-cr.top-bh-8>8)top=dr.top-cr.top-bh-8;
  box.style.left=left+"px";box.style.top=top+"px";}
 
-/* ---------- Firstlight: minutes per step, dream walk, affirmation deck, vision board, ikigai ---------- */
+/* ---------- Dreamwalk: minutes per step, dream walk, affirmation deck, vision board, ikigai ---------- */
 // All art below is drawn in code for this planner (no image files, no third-party art).
 
 /* ---------- minutes per step ---------- */
